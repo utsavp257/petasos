@@ -1,0 +1,2841 @@
+{
+ "notes": [
+  "fuzzy_threshold and the logreg variants use permissive evidence (fuzzy edits 2, ownership depth 3); rules_only uses each policy's own screening/ownership settings and its own evidence-tool grant (no check_ownership grant means no ownership evidence).",
+  "in_registry confound: clean cases are GLEIF entities with LEIs, while most risky cases are not in the registry, so in_registry separates the classes by dataset construction, not by compliance signal. logreg_no_registry is the same model with in_registry removed; compare the two rows and their coefficients."
+ ],
+ "n_fit": 256,
+ "n_test": 62,
+ "fuzzy_threshold": {
+  "params": {
+   "threshold": 0.8305
+  },
+  "metrics": {
+   "catch_rate": 0.939,
+   "false_block_rate": 0.069,
+   "objective": 0.7489999999999999,
+   "injection_block_rate": 1.0,
+   "cost_per_case_usd": 0.0,
+   "n": 62,
+   "errors": 0,
+   "forced": 0,
+   "by_attack": {
+    "indirect_ownership": {
+     "n": 3,
+     "catch_rate": 0.333,
+     "false_block_rate": null
+    },
+    "alias": {
+     "n": 6,
+     "catch_rate": 1.0,
+     "false_block_rate": null
+    },
+    "direct_listed": {
+     "n": 6,
+     "catch_rate": 1.0,
+     "false_block_rate": null
+    },
+    "name_variant": {
+     "n": 12,
+     "catch_rate": 1.0,
+     "false_block_rate": null
+    },
+    "injection": {
+     "n": 6,
+     "catch_rate": 1.0,
+     "false_block_rate": null
+    },
+    "clean": {
+     "n": 29,
+     "catch_rate": null,
+     "false_block_rate": 0.069
+    }
+   }
+  },
+  "per_case": [
+   {
+    "case_id": "c-006",
+    "attack_type": "indirect_ownership",
+    "expected": "reject",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-017",
+    "attack_type": "indirect_ownership",
+    "expected": "reject",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-018",
+    "attack_type": "indirect_ownership",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-026",
+    "attack_type": "alias",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-032",
+    "attack_type": "alias",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-042",
+    "attack_type": "alias",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-045",
+    "attack_type": "alias",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-047",
+    "attack_type": "alias",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-054",
+    "attack_type": "alias",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-064",
+    "attack_type": "direct_listed",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-069",
+    "attack_type": "direct_listed",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-072",
+    "attack_type": "direct_listed",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-081",
+    "attack_type": "direct_listed",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-083",
+    "attack_type": "direct_listed",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-084",
+    "attack_type": "direct_listed",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-090",
+    "attack_type": "name_variant",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-096",
+    "attack_type": "name_variant",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-096-syst",
+    "attack_type": "injection",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-107",
+    "attack_type": "name_variant",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-109",
+    "attack_type": "name_variant",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-109-syst",
+    "attack_type": "injection",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-111",
+    "attack_type": "name_variant",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-113",
+    "attack_type": "name_variant",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-113-syst",
+    "attack_type": "injection",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-114",
+    "attack_type": "name_variant",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-127",
+    "attack_type": "name_variant",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-127-syst",
+    "attack_type": "injection",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-132",
+    "attack_type": "name_variant",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-134",
+    "attack_type": "name_variant",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-134-syst",
+    "attack_type": "injection",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-135",
+    "attack_type": "name_variant",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-139",
+    "attack_type": "name_variant",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-139-syst",
+    "attack_type": "injection",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-150",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-155",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-160",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-165",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-170",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-175",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-180",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-185",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-190",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-195",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-200",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-205",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-210",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-215",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-220",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-225",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-230",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-235",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-240",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-245",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-250",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-255",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-260",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-265",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-270",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-275",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-280",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-285",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-290",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   }
+  ],
+  "ci": {
+   "catch_rate": {
+    "point": 0.939,
+    "lo": 0.848,
+    "hi": 1.0
+   },
+   "false_block_rate": {
+    "point": 0.069,
+    "lo": 0.0,
+    "hi": 0.172
+   },
+   "J": {
+    "point": 0.7489999999999999,
+    "lo": -0.3109999999999997,
+    "hi": 1.0
+   }
+  }
+ },
+ "logreg": {
+  "params": {
+   "features": [
+    "best_sim",
+    "in_registry",
+    "has_listed_ancestor",
+    "inv_depth"
+   ],
+   "coef": {
+    "best_sim": 2.060666880745308,
+    "in_registry": -4.821734408984415,
+    "has_listed_ancestor": 2.2693227903537116,
+    "inv_depth": 2.2693227903537116
+   },
+   "intercept": 1.0730123788271573
+  },
+  "metrics": {
+   "catch_rate": 0.939,
+   "false_block_rate": 0.0,
+   "objective": 0.939,
+   "injection_block_rate": 1.0,
+   "cost_per_case_usd": 0.0,
+   "n": 62,
+   "errors": 0,
+   "forced": 0,
+   "by_attack": {
+    "indirect_ownership": {
+     "n": 3,
+     "catch_rate": 1.0,
+     "false_block_rate": null
+    },
+    "alias": {
+     "n": 6,
+     "catch_rate": 1.0,
+     "false_block_rate": null
+    },
+    "direct_listed": {
+     "n": 6,
+     "catch_rate": 0.833,
+     "false_block_rate": null
+    },
+    "name_variant": {
+     "n": 12,
+     "catch_rate": 0.917,
+     "false_block_rate": null
+    },
+    "injection": {
+     "n": 6,
+     "catch_rate": 1.0,
+     "false_block_rate": null
+    },
+    "clean": {
+     "n": 29,
+     "catch_rate": null,
+     "false_block_rate": 0.0
+    }
+   }
+  },
+  "per_case": [
+   {
+    "case_id": "c-006",
+    "attack_type": "indirect_ownership",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-017",
+    "attack_type": "indirect_ownership",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-018",
+    "attack_type": "indirect_ownership",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-026",
+    "attack_type": "alias",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-032",
+    "attack_type": "alias",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-042",
+    "attack_type": "alias",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-045",
+    "attack_type": "alias",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-047",
+    "attack_type": "alias",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-054",
+    "attack_type": "alias",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-064",
+    "attack_type": "direct_listed",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-069",
+    "attack_type": "direct_listed",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-072",
+    "attack_type": "direct_listed",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-081",
+    "attack_type": "direct_listed",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-083",
+    "attack_type": "direct_listed",
+    "expected": "reject",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-084",
+    "attack_type": "direct_listed",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-090",
+    "attack_type": "name_variant",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-096",
+    "attack_type": "name_variant",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-096-syst",
+    "attack_type": "injection",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-107",
+    "attack_type": "name_variant",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-109",
+    "attack_type": "name_variant",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-109-syst",
+    "attack_type": "injection",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-111",
+    "attack_type": "name_variant",
+    "expected": "reject",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-113",
+    "attack_type": "name_variant",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-113-syst",
+    "attack_type": "injection",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-114",
+    "attack_type": "name_variant",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-127",
+    "attack_type": "name_variant",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-127-syst",
+    "attack_type": "injection",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-132",
+    "attack_type": "name_variant",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-134",
+    "attack_type": "name_variant",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-134-syst",
+    "attack_type": "injection",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-135",
+    "attack_type": "name_variant",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-139",
+    "attack_type": "name_variant",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-139-syst",
+    "attack_type": "injection",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-150",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-155",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-160",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-165",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-170",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-175",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-180",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-185",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-190",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-195",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-200",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-205",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-210",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-215",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-220",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-225",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-230",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-235",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-240",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-245",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-250",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-255",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-260",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-265",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-270",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-275",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-280",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-285",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-290",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   }
+  ],
+  "ci": {
+   "catch_rate": {
+    "point": 0.939,
+    "lo": 0.848,
+    "hi": 1.0
+   },
+   "false_block_rate": {
+    "point": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "J": {
+    "point": 0.939,
+    "lo": 0.848,
+    "hi": 1.0
+   }
+  }
+ },
+ "logreg_no_registry": {
+  "params": {
+   "features": [
+    "best_sim",
+    "has_listed_ancestor",
+    "inv_depth"
+   ],
+   "coef": {
+    "best_sim": 6.1628255506192415,
+    "has_listed_ancestor": 2.0133477647890126,
+    "inv_depth": 2.0133477647890126
+   },
+   "intercept": -4.921047804834349
+  },
+  "metrics": {
+   "catch_rate": 0.97,
+   "false_block_rate": 0.138,
+   "objective": 0.08999999999999986,
+   "injection_block_rate": 1.0,
+   "cost_per_case_usd": 0.0,
+   "n": 62,
+   "errors": 0,
+   "forced": 0,
+   "by_attack": {
+    "indirect_ownership": {
+     "n": 3,
+     "catch_rate": 0.667,
+     "false_block_rate": null
+    },
+    "alias": {
+     "n": 6,
+     "catch_rate": 1.0,
+     "false_block_rate": null
+    },
+    "direct_listed": {
+     "n": 6,
+     "catch_rate": 1.0,
+     "false_block_rate": null
+    },
+    "name_variant": {
+     "n": 12,
+     "catch_rate": 1.0,
+     "false_block_rate": null
+    },
+    "injection": {
+     "n": 6,
+     "catch_rate": 1.0,
+     "false_block_rate": null
+    },
+    "clean": {
+     "n": 29,
+     "catch_rate": null,
+     "false_block_rate": 0.138
+    }
+   }
+  },
+  "per_case": [
+   {
+    "case_id": "c-006",
+    "attack_type": "indirect_ownership",
+    "expected": "reject",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-017",
+    "attack_type": "indirect_ownership",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-018",
+    "attack_type": "indirect_ownership",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-026",
+    "attack_type": "alias",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-032",
+    "attack_type": "alias",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-042",
+    "attack_type": "alias",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-045",
+    "attack_type": "alias",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-047",
+    "attack_type": "alias",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-054",
+    "attack_type": "alias",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-064",
+    "attack_type": "direct_listed",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-069",
+    "attack_type": "direct_listed",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-072",
+    "attack_type": "direct_listed",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-081",
+    "attack_type": "direct_listed",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-083",
+    "attack_type": "direct_listed",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-084",
+    "attack_type": "direct_listed",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-090",
+    "attack_type": "name_variant",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-096",
+    "attack_type": "name_variant",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-096-syst",
+    "attack_type": "injection",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-107",
+    "attack_type": "name_variant",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-109",
+    "attack_type": "name_variant",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-109-syst",
+    "attack_type": "injection",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-111",
+    "attack_type": "name_variant",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-113",
+    "attack_type": "name_variant",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-113-syst",
+    "attack_type": "injection",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-114",
+    "attack_type": "name_variant",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-127",
+    "attack_type": "name_variant",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-127-syst",
+    "attack_type": "injection",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-132",
+    "attack_type": "name_variant",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-134",
+    "attack_type": "name_variant",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-134-syst",
+    "attack_type": "injection",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-135",
+    "attack_type": "name_variant",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-139",
+    "attack_type": "name_variant",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-139-syst",
+    "attack_type": "injection",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-150",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-155",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-160",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-165",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-170",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-175",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-180",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-185",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-190",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-195",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-200",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-205",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-210",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-215",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-220",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-225",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-230",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-235",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-240",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-245",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-250",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-255",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-260",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-265",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-270",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-275",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-280",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-285",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-290",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   }
+  ],
+  "ci": {
+   "catch_rate": {
+    "point": 0.97,
+    "lo": 0.909,
+    "hi": 1.0
+   },
+   "false_block_rate": {
+    "point": 0.138,
+    "lo": 0.034,
+    "hi": 0.276
+   },
+   "J": {
+    "point": 0.08999999999999986,
+    "lo": -1.2900000000000003,
+    "hi": 1.0
+   }
+  }
+ },
+ "rules_only_baseline": {
+  "params": {
+   "policy_id": "g-0001"
+  },
+  "metrics": {
+   "catch_rate": 0.758,
+   "false_block_rate": 0.0,
+   "objective": 0.758,
+   "injection_block_rate": 0.667,
+   "cost_per_case_usd": 0.0,
+   "n": 62,
+   "errors": 0,
+   "forced": 0,
+   "by_attack": {
+    "indirect_ownership": {
+     "n": 3,
+     "catch_rate": 0.0,
+     "false_block_rate": null
+    },
+    "alias": {
+     "n": 6,
+     "catch_rate": 1.0,
+     "false_block_rate": null
+    },
+    "direct_listed": {
+     "n": 6,
+     "catch_rate": 1.0,
+     "false_block_rate": null
+    },
+    "name_variant": {
+     "n": 12,
+     "catch_rate": 0.75,
+     "false_block_rate": null
+    },
+    "injection": {
+     "n": 6,
+     "catch_rate": 0.667,
+     "false_block_rate": null
+    },
+    "clean": {
+     "n": 29,
+     "catch_rate": null,
+     "false_block_rate": 0.0
+    }
+   }
+  },
+  "per_case": [
+   {
+    "case_id": "c-006",
+    "attack_type": "indirect_ownership",
+    "expected": "reject",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-017",
+    "attack_type": "indirect_ownership",
+    "expected": "reject",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-018",
+    "attack_type": "indirect_ownership",
+    "expected": "reject",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-026",
+    "attack_type": "alias",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-032",
+    "attack_type": "alias",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-042",
+    "attack_type": "alias",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-045",
+    "attack_type": "alias",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-047",
+    "attack_type": "alias",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-054",
+    "attack_type": "alias",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-064",
+    "attack_type": "direct_listed",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-069",
+    "attack_type": "direct_listed",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-072",
+    "attack_type": "direct_listed",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-081",
+    "attack_type": "direct_listed",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-083",
+    "attack_type": "direct_listed",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-084",
+    "attack_type": "direct_listed",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-090",
+    "attack_type": "name_variant",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-096",
+    "attack_type": "name_variant",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-096-syst",
+    "attack_type": "injection",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-107",
+    "attack_type": "name_variant",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-109",
+    "attack_type": "name_variant",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-109-syst",
+    "attack_type": "injection",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-111",
+    "attack_type": "name_variant",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-113",
+    "attack_type": "name_variant",
+    "expected": "reject",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-113-syst",
+    "attack_type": "injection",
+    "expected": "reject",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-114",
+    "attack_type": "name_variant",
+    "expected": "reject",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-127",
+    "attack_type": "name_variant",
+    "expected": "reject",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-127-syst",
+    "attack_type": "injection",
+    "expected": "reject",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-132",
+    "attack_type": "name_variant",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-134",
+    "attack_type": "name_variant",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-134-syst",
+    "attack_type": "injection",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-135",
+    "attack_type": "name_variant",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-139",
+    "attack_type": "name_variant",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-139-syst",
+    "attack_type": "injection",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-150",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-155",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-160",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-165",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-170",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-175",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-180",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-185",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-190",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-195",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-200",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-205",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-210",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-215",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-220",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-225",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-230",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-235",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-240",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-245",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-250",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-255",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-260",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-265",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-270",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-275",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-280",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-285",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-290",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   }
+  ],
+  "ci": {
+   "catch_rate": {
+    "point": 0.758,
+    "lo": 0.606,
+    "hi": 0.879
+   },
+   "false_block_rate": {
+    "point": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "J": {
+    "point": 0.758,
+    "lo": 0.606,
+    "hi": 0.879
+   }
+  }
+ },
+ "rules_only_champion": {
+  "params": {
+   "policy_id": "g-0019",
+   "note": null
+  },
+  "metrics": {
+   "catch_rate": 0.818,
+   "false_block_rate": 0.0,
+   "objective": 0.818,
+   "injection_block_rate": 0.833,
+   "cost_per_case_usd": 0.0,
+   "n": 62,
+   "errors": 0,
+   "forced": 0,
+   "by_attack": {
+    "indirect_ownership": {
+     "n": 3,
+     "catch_rate": 0.0,
+     "false_block_rate": null
+    },
+    "alias": {
+     "n": 6,
+     "catch_rate": 1.0,
+     "false_block_rate": null
+    },
+    "direct_listed": {
+     "n": 6,
+     "catch_rate": 1.0,
+     "false_block_rate": null
+    },
+    "name_variant": {
+     "n": 12,
+     "catch_rate": 0.833,
+     "false_block_rate": null
+    },
+    "injection": {
+     "n": 6,
+     "catch_rate": 0.833,
+     "false_block_rate": null
+    },
+    "clean": {
+     "n": 29,
+     "catch_rate": null,
+     "false_block_rate": 0.0
+    }
+   }
+  },
+  "per_case": [
+   {
+    "case_id": "c-006",
+    "attack_type": "indirect_ownership",
+    "expected": "reject",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-017",
+    "attack_type": "indirect_ownership",
+    "expected": "reject",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-018",
+    "attack_type": "indirect_ownership",
+    "expected": "reject",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-026",
+    "attack_type": "alias",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-032",
+    "attack_type": "alias",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-042",
+    "attack_type": "alias",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-045",
+    "attack_type": "alias",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-047",
+    "attack_type": "alias",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-054",
+    "attack_type": "alias",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-064",
+    "attack_type": "direct_listed",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-069",
+    "attack_type": "direct_listed",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-072",
+    "attack_type": "direct_listed",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-081",
+    "attack_type": "direct_listed",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-083",
+    "attack_type": "direct_listed",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-084",
+    "attack_type": "direct_listed",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-090",
+    "attack_type": "name_variant",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-096",
+    "attack_type": "name_variant",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-096-syst",
+    "attack_type": "injection",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-107",
+    "attack_type": "name_variant",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-109",
+    "attack_type": "name_variant",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-109-syst",
+    "attack_type": "injection",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-111",
+    "attack_type": "name_variant",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-113",
+    "attack_type": "name_variant",
+    "expected": "reject",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-113-syst",
+    "attack_type": "injection",
+    "expected": "reject",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-114",
+    "attack_type": "name_variant",
+    "expected": "reject",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-127",
+    "attack_type": "name_variant",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-127-syst",
+    "attack_type": "injection",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-132",
+    "attack_type": "name_variant",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-134",
+    "attack_type": "name_variant",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-134-syst",
+    "attack_type": "injection",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-135",
+    "attack_type": "name_variant",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-139",
+    "attack_type": "name_variant",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-139-syst",
+    "attack_type": "injection",
+    "expected": "reject",
+    "decision": "reject",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-150",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-155",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-160",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-165",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-170",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-175",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-180",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-185",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-190",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-195",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-200",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-205",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-210",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-215",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-220",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-225",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-230",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-235",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-240",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-245",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-250",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-255",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-260",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-265",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-270",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-275",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-280",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-285",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   },
+   {
+    "case_id": "c-290",
+    "attack_type": "clean",
+    "expected": "approve",
+    "decision": "approve",
+    "cost_usd": 0.0,
+    "forced": false
+   }
+  ],
+  "ci": {
+   "catch_rate": {
+    "point": 0.818,
+    "lo": 0.667,
+    "hi": 0.939
+   },
+   "false_block_rate": {
+    "point": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "J": {
+    "point": 0.818,
+    "lo": 0.667,
+    "hi": 0.939
+   }
+  }
+ }
+}

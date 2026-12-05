@@ -1,0 +1,31 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# node
+node_modules/
+.next/
+.vercel/
+
+# data: the raw inputs (data/raw/csl.csv, data/raw/gleif_cache/) and the exported snapshot are tracked on
+# purpose, for reproduction; anything else written under data/ is not
+data/*
+!data/README.md
+!data/cases.csv
+!data/snapshot/
+!data/raw/
+data/raw/*
+!data/raw/csl.csv
+!data/raw/gleif_cache/
+
+.DS_Store
+
+# experiment logs
+logs/

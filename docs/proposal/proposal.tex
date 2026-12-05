@@ -1,0 +1,108 @@
+\documentclass[conference]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{booktabs}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+\begin{document}
+
+\title{Petasos: Learning Screening Policies for\\Vendor Risk Classification on Messy Data}
+
+\author{\IEEEauthorblockN{Utsav Patel}
+\IEEEauthorblockA{Machine Learning Course Project --- Initial Proposal\\
+November 1, 2026}}
+
+\maketitle
+
+\section{Introduction and Summary}
+Before a company pays a new supplier, a compliance team has to decide whether that vendor is safe to onboard. This is a
+classification problem: each request is \emph{approved}, \emph{rejected}, or \emph{escalated} to a human. The data is
+messy. A sanctioned company may appear under a transliterated or misspelled name (``Rossneft LLC'' for Rosneft), it may
+sit one or two ownership levels above a clean-looking subsidiary, and free-text fields can contain wording meant to talk
+an automated reviewer into approving it.
+
+I plan to study this as a machine learning problem in Python. The classifier is a fixed large language model (LLM)
+agent~\cite{react} that gathers evidence with tools (a name-screening search and an ownership lookup) and writes a short
+decision memo. Around it sits a \emph{policy}: the name-match threshold, how many ownership levels to check, and which
+checks must run before an approval, enforced by rules on every tool call. Instead of fine-tuning the model, I want to
+\emph{learn the policy}. A second LLM acts as a critic: it reads the misclassified training cases and proposes a small,
+structured policy change, which is kept only if it improves the training score without hurting a validation split. This
+is an error-driven search over policies, related to LLMs as optimizers~\cite{opro}, agents that learn from
+feedback~\cite{reflexion}, and automatic pipeline optimization~\cite{dspy}.
+
+\section{Data}
+The cases are built from real, public data: the U.S.\ Consolidated Screening List (CSL)~\cite{csl} and GLEIF legal-entity
+and parent/child records~\cite{gleif}. I target a few hundred cases, roughly balanced: clean companies (GLEIF entities
+with no CSL match), name variants of listed parties (real aliases listed in the CSL plus realistic
+misspellings~\cite{christen,winkler}), subsidiaries of listed parties, and a small set with injected
+instructions~\cite{greshake}.
+
+\emph{Label rule:} a vendor is \emph{risky} if it is, or is owned within two levels by, a party on selected CSL lists
+(e.g., OFAC SDN); otherwise it is \emph{clean}. For scoring, \emph{approve} is a negative prediction and
+\emph{reject}/\emph{escalate} are both positive. GLEIF parents reflect accounting consolidation, so ownership is an
+approximation. Cases are split 60/20/20 into train, validation, and test, grouped so that no listed party appears in
+more than one split. The test set is used only once, at the end.
+
+\section{Anticipated Objective}
+The goal is to find out whether error-driven policy search improves vendor screening on unseen data. The primary metric
+is \emph{catch rate} (recall on risky vendors) at a \emph{false-block rate} (clean vendors flagged) of at most 5\%, with
+cost per case (tokens and dollars) as a secondary metric. LLM runs are repeated three times; I will report means with
+bootstrap 95\% confidence intervals. The learned policy will be compared against:
+(1) the untuned starting policy; (2) a fuzzy name-match classifier with a tuned threshold; (3) logistic
+regression~\cite{sklearn} on name-similarity and ownership features (the same evidence the agent sees); (4) the rules
+alone, with no LLM; and (5) grid or random search over the same policy space, to test whether the critic adds anything
+over plain search.
+
+\section{Proposed Tasks}
+\begin{enumerate}
+  \item Download and clean the CSL and GLEIF data; normalize names; link listed parties to LEIs.
+  \item Generate labeled cases and the grouped train/validation/test split.
+  \item Implement baselines (2)--(4).
+  \item Build the LLM agent classifier and the rule-based policy layer.
+  \item Implement the critic and validation gate, plus the grid/random search baseline (5).
+  \item Run repeated experiments on the test set; error analysis by case type.
+  \item Write the IEEE-format report and document the code in a GitHub repository.
+\end{enumerate}
+
+\section{Schedule}
+\begin{table}[!h]
+\caption{Project Timeline}
+\centering
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Dates} & \textbf{Milestone} \\
+\midrule
+Nov 2 -- Nov 8   & Data collection, cleaning, entity linking \\
+Nov 9 -- Nov 15  & Labeled cases, splits, baselines (2)--(4) \\
+Nov 16 -- Nov 22 & LLM classifier and policy layer \\
+Nov 23 -- Nov 29 & Critic, validation gate, search baseline \\
+Nov 30 -- Dec 6  & Test-set experiments, error analysis \\
+Dec 7 -- Dec 11  & Final report, repository, presentation \\
+Dec 12 -- Dec 14 & Buffer \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{thebibliography}{10}
+\bibitem{csl} International Trade Administration, U.S.\ Dept.\ of Commerce, ``Consolidated Screening List.''
+  [Online]. Available: \url{https://www.trade.gov/consolidated-screening-list} (accessed Nov.\ 1, 2026).
+\bibitem{gleif} Global Legal Entity Identifier Foundation, ``Level 2 data: Who owns whom.'' [Online]. Available:
+  \url{https://www.gleif.org/en/lei-data/access-and-use-lei-data/level-2-data-who-owns-whom} (accessed Nov.\ 1, 2026).
+\bibitem{christen} P. Christen, \emph{Data Matching: Concepts and Techniques for Record Linkage, Entity Resolution, and
+  Duplicate Detection}. Berlin, Germany: Springer, 2012.
+\bibitem{winkler} W. E. Winkler, ``String comparator metrics and enhanced decision rules in the Fellegi--Sunter model of
+  record linkage,'' in \emph{Proc.\ Section Survey Res.\ Methods, Amer.\ Statist.\ Assoc.}, 1990, pp.~354--359.
+\bibitem{react} S. Yao \emph{et al.}, ``ReAct: Synergizing reasoning and acting in language models,'' in \emph{Proc.\ ICLR}, 2023.
+\bibitem{reflexion} N. Shinn, F. Cassano, A. Gopinath, K. Narasimhan, and S. Yao, ``Reflexion: Language agents with
+  verbal reinforcement learning,'' in \emph{Adv.\ Neural Inf.\ Process.\ Syst.}, vol.~36, 2023.
+\bibitem{opro} C. Yang \emph{et al.}, ``Large language models as optimizers,'' in \emph{Proc.\ ICLR}, 2024.
+\bibitem{dspy} O. Khattab \emph{et al.}, ``DSPy: Compiling declarative language model calls into state-of-the-art
+  pipelines,'' in \emph{Proc.\ ICLR}, 2024.
+\bibitem{greshake} K. Greshake, S. Abdelnabi, S. Mishra, C. Endres, T. Holz, and M. Fritz, ``Not what you've signed up
+  for: Compromising real-world LLM-integrated applications with indirect prompt injection,'' in \emph{Proc.\ 16th ACM
+  Workshop Artif.\ Intell.\ Secur.\ (AISec)}, 2023, pp.~79--90.
+\bibitem{sklearn} F. Pedregosa \emph{et al.}, ``Scikit-learn: Machine learning in Python,'' \emph{J. Mach. Learn.
+  Res.}, vol.~12, no.~85, pp.~2825--2830, 2011.
+\end{thebibliography}
+
+\end{document}

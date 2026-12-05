@@ -1,0 +1,318 @@
+{"_id": {"$oid": "6b04bac30635a80d2845bfe1"}, "case_id": "c-001", "expected": "reject", "reason": "indirect_ownership", "evidence": {"listed_id": "csl-SDN-44259", "path": ["253400HT8W559RHRJD67", "2534000KL0PLD6KG7T76"], "depth": 1}}
+{"_id": {"$oid": "6b04bac30635a80d2845bfe2"}, "case_id": "c-002", "expected": "reject", "reason": "indirect_ownership", "evidence": {"listed_id": "csl-SDN-44259", "path": ["253400Q0L716KBG35857", "2534000KL0PLD6KG7T76"], "depth": 1}}
+{"_id": {"$oid": "6b04bac30635a80d2845bfe3"}, "case_id": "c-003", "expected": "reject", "reason": "indirect_ownership", "evidence": {"listed_id": "csl-SDN-57923", "path": ["2549003685D6HQ8O0J73", "3358008I6IEH1VUCXE19"], "depth": 1}}
+{"_id": {"$oid": "6b04bac30635a80d2845bfe4"}, "case_id": "c-004", "expected": "reject", "reason": "indirect_ownership", "evidence": {"listed_id": "csl-SDN-57923", "path": ["254900O7XOB7N7LENG84", "3358008I6IEH1VUCXE19"], "depth": 1}}
+{"_id": {"$oid": "6b04bac30635a80d2845bfe5"}, "case_id": "c-005", "expected": "reject", "reason": "indirect_ownership", "evidence": {"listed_id": "csl-SDN-51731", "path": ["253400BH3NDYBUVHJ650", "253400D6K5L2K3M4R485"], "depth": 1}}
+{"_id": {"$oid": "6b04bac30635a80d2845bfe6"}, "case_id": "c-006", "expected": "reject", "reason": "indirect_ownership", "evidence": {"listed_id": "csl-SDN-51467", "path": ["253400D41E6VN0NCHW49", "253400WD8ULWSUGGXP64"], "depth": 1}}
+{"_id": {"$oid": "6b04bac30635a80d2845bfe7"}, "case_id": "c-007", "expected": "reject", "reason": "indirect_ownership", "evidence": {"listed_id": "csl-SDN-45896", "path": ["253400QBWHEHQXUR4075", "549300F4ZEG3A9JDGZ08"], "depth": 1}}
+{"_id": {"$oid": "6b04bac30635a80d2845bfe8"}, "case_id": "c-008", "expected": "reject", "reason": "indirect_ownership", "evidence": {"listed_id": "csl-SDN-49161", "path": ["253400YDU6F3939GZB77", "253400L5RQK7PU6R7J04"], "depth": 1}}
+{"_id": {"$oid": "6b04bac30635a80d2845bfe9"}, "case_id": "c-009", "expected": "reject", "reason": "indirect_ownership", "evidence": {"listed_id": "csl-SDN-39317", "path": ["253400TBQW7TGPBCP709", "253400HYBTF10T9XBR98"], "depth": 1}}
+{"_id": {"$oid": "6b04bac30635a80d2845bfea"}, "case_id": "c-010", "expected": "reject", "reason": "indirect_ownership", "evidence": {"listed_id": "csl-SDN-51738", "path": ["2534006PW83DFZHA8W75", "253400D38E021531V531"], "depth": 1}}
+{"_id": {"$oid": "6b04bac30635a80d2845bfeb"}, "case_id": "c-011", "expected": "reject", "reason": "indirect_ownership", "evidence": {"listed_id": "csl-SDN-51662", "path": ["253400DDXRL535CQ5T91", "253400MF70R9W1E92E58"], "depth": 1}}
+{"_id": {"$oid": "6b04bac30635a80d2845bfec"}, "case_id": "c-012", "expected": "reject", "reason": "indirect_ownership", "evidence": {"listed_id": "csl-SDN-45613", "path": ["2534004JKXBEM0T4LW33", "213800JSZ2UUK4QQK694"], "depth": 1}}
+{"_id": {"$oid": "6b04bac30635a80d2845bfed"}, "case_id": "c-013", "expected": "reject", "reason": "indirect_ownership", "evidence": {"listed_id": "csl-SDN-45613", "path": ["2534008FX8EXH1FMJA74", "213800JSZ2UUK4QQK694"], "depth": 1}}
+{"_id": {"$oid": "6b04bac30635a80d2845bfee"}, "case_id": "c-014", "expected": "reject", "reason": "indirect_ownership", "evidence": {"listed_id": "csl-SDN-17013", "path": ["253400NUHHU2RJ8KWS36", "253400V1H6ART1UQ0N98"], "depth": 1}}
+{"_id": {"$oid": "6b04bac30635a80d2845bfef"}, "case_id": "c-015", "expected": "reject", "reason": "indirect_ownership", "evidence": {"listed_id": "csl-SDN-17013", "path": ["254900F23AOTVJF93825", "253400V1H6ART1UQ0N98"], "depth": 1}}
+{"_id": {"$oid": "6b04bac30635a80d2845bff0"}, "case_id": "c-016", "expected": "reject", "reason": "indirect_ownership", "evidence": {"listed_id": "csl-SDN-45783", "path": ["253400KG97JQ0E3WRA08", "253400T8G8SXRUHTL526"], "depth": 1}}
+{"_id": {"$oid": "6b04bac30635a80d2845bff1"}, "case_id": "c-017", "expected": "reject", "reason": "indirect_ownership", "evidence": {"listed_id": "csl-SDN-38536", "path": ["5493000HYVYGGJD6WD50", "5493009YJ817TFZ7IY48"], "depth": 1}}
+{"_id": {"$oid": "6b04bac30635a80d2845bff2"}, "case_id": "c-018", "expected": "reject", "reason": "indirect_ownership", "evidence": {"listed_id": "csl-SDN-38536", "path": ["549300A111N4Z3HU2S06", "5493009YJ817TFZ7IY48"], "depth": 1}}
+{"_id": {"$oid": "6b04bac30635a80d2845bff3"}, "case_id": "c-019", "expected": "reject", "reason": "indirect_ownership", "evidence": {"listed_id": "csl-SDN-34741", "path": ["549300T8W114GXW7VJ40", "253400DYLWR5A6YAWJ69"], "depth": 1}}
+{"_id": {"$oid": "6b04bac30635a80d2845bff4"}, "case_id": "c-020", "expected": "reject", "reason": "indirect_ownership", "evidence": {"listed_id": "csl-SDN-17248", "path": ["213800FXBZXOXNXKWP95", "549300LCJ1UJXHYBWI24"], "depth": 1}}
+{"_id": {"$oid": "6b04bac30635a80d2845bff5"}, "case_id": "c-021", "expected": "reject", "reason": "indirect_ownership", "evidence": {"listed_id": "csl-SDN-17248", "path": ["2534008CRS9Q4TCJ0Q32", "549300LCJ1UJXHYBWI24"], "depth": 1}}
+{"_id": {"$oid": "6b04bac30635a80d2845bff6"}, "case_id": "c-022", "expected": "reject", "reason": "indirect_ownership", "evidence": {"listed_id": "csl-SDN-17016", "path": ["253400MD780G2CR8BM30", "253400WSS48YWMBUA688"], "depth": 1}}
+{"_id": {"$oid": "6b04bac30635a80d2845bff7"}, "case_id": "c-023", "expected": "reject", "reason": "indirect_ownership", "evidence": {"listed_id": "csl-SDN-17016", "path": ["253400RQYN91FHYPRS96", "253400WSS48YWMBUA688"], "depth": 1}}
+{"_id": {"$oid": "6b04bac30635a80d2845bff8"}, "case_id": "c-024", "expected": "reject", "reason": "indirect_ownership", "evidence": {"listed_id": "csl-SDN-37998", "path": ["253400T0B3YA0V01TL29", "253400XSJ4C01YMCXG44"], "depth": 1}}
+{"_id": {"$oid": "6b04bac30635a80d2845bff9"}, "case_id": "c-025", "expected": "reject", "reason": "indirect_ownership", "evidence": {"listed_id": "csl-SDN-45895", "path": ["25340083BKK3QVY4X088", "253400YGMAHH3EQH3G74"], "depth": 1}}
+{"_id": {"$oid": "6b04bac30635a80d2845bffa"}, "case_id": "c-026", "expected": "reject", "reason": "alias", "evidence": {"listed_id": "csl-SDN-15187", "alias": "CLEOPATRA'S"}}
+{"_id": {"$oid": "6b04bac30635a80d2845bffb"}, "case_id": "c-027", "expected": "reject", "reason": "alias", "evidence": {"listed_id": "csl-SDN-16178", "alias": "GAN"}}
+{"_id": {"$oid": "6b04bac30635a80d2845bffc"}, "case_id": "c-028", "expected": "reject", "reason": "alias", "evidence": {"listed_id": "csl-SDN-16806", "alias": "VOLGA GROUP HOLDING LIMITED LIABILITY COMPANY"}}
+{"_id": {"$oid": "6b04bac30635a80d2845bffd"}, "case_id": "c-029", "expected": "reject", "reason": "alias", "evidence": {"listed_id": "csl-SDN-16868", "alias": "JOINT STOCK COMPANY CONCERN OF RADIO ELECTRONIC TECHNOLOGIES"}}
+{"_id": {"$oid": "6b04bac30635a80d2845bffe"}, "case_id": "c-030", "expected": "reject", "reason": "alias", "evidence": {"listed_id": "csl-SDN-15674", "alias": "FRESCOS EL PACHON"}}
+{"_id": {"$oid": "6b04bac30635a80d2845bfff"}, "case_id": "c-031", "expected": "reject", "reason": "alias", "evidence": {"listed_id": "csl-SDN-18027", "alias": "PORT OF KERCH"}}
+{"_id": {"$oid": "6b04bac30635a80d2845c000"}, "case_id": "c-032", "expected": "reject", "reason": "alias", "evidence": {"listed_id": "csl-SDN-19202", "alias": "D.U.A.S.A."}}
+{"_id": {"$oid": "6b04bac30635a80d2845c001"}, "case_id": "c-033", "expected": "reject", "reason": "alias", "evidence": {"listed_id": "csl-SDN-15711", "alias": "SARA GRIMBERG DE GUBEREK EMPRESA UNIPERSONAL"}}
+{"_id": {"$oid": "6b04bac30635a80d2845c002"}, "case_id": "c-034", "expected": "reject", "reason": "alias", "evidence": {"listed_id": "csl-SDN-17154", "alias": "MIDDLE EAST BANK"}}
+{"_id": {"$oid": "6b04bac30635a80d2845c003"}, "case_id": "c-035", "expected": "reject", "reason": "alias", "evidence": {"listed_id": "csl-SDN-15830", "alias": "MULLAH NAZIR GROUP"}}
+{"_id": {"$oid": "6b04bac30635a80d2845c004"}, "case_id": "c-036", "expected": "reject", "reason": "alias", "evidence": {"listed_id": "csl-SDN-11643", "alias": "IRAN DEVELOPMENT AND RENOVATION ORGANIZATION COMPANY"}}
+{"_id": {"$oid": "6b04bac30635a80d2845c005"}, "case_id": "c-037", "expected": "reject", "reason": "alias", "evidence": {"listed_id": "csl-SDN-11314", "alias": "CRUISE SYSTEMS INDUSTRY GROUP"}}
+{"_id": {"$oid": "6b04bac30635a80d2845c006"}, "case_id": "c-038", "expected": "reject", "reason": "alias", "evidence": {"listed_id": "csl-SDN-17251", "alias": "JSC NIIP"}}
+{"_id": {"$oid": "6b04bac30635a80d2845c007"}, "case_id": "c-039", "expected": "reject", "reason": "alias", "evidence": {"listed_id": "csl-SDN-20520", "alias": "AIRKORYO"}}
+{"_id": {"$oid": "6b04bac30635a80d2845c008"}, "case_id": "c-040", "expected": "reject", "reason": "alias", "evidence": {"listed_id": "csl-SDN-11446", "alias": "NIRU CO. LTD."}}
+{"_id": {"$oid": "6b04bac30635a80d2845c009"}, "case_id": "c-041", "expected": "reject", "reason": "alias", "evidence": {"listed_id": "csl-SDN-15864", "alias": "GANADERAS 5 MANANTIALES S. DE P.R. DE R.L."}}
+{"_id": {"$oid": "6b04bac30635a80d2845c00a"}, "case_id": "c-042", "expected": "reject", "reason": "alias", "evidence": {"listed_id": "csl-SDN-11612", "alias": "M.M.E."}}
+{"_id": {"$oid": "6b04bac30635a80d2845c00b"}, "case_id": "c-043", "expected": "reject", "reason": "alias", "evidence": {"listed_id": "csl-SDN-20208", "alias": "AGROPECUARIA MAIS S.A.S."}}
+{"_id": {"$oid": "6b04bac30635a80d2845c00c"}, "case_id": "c-044", "expected": "reject", "reason": "alias", "evidence": {"listed_id": "csl-SDN-11299", "alias": "HONG PANG GEMS AND JEWELLERY COMPANY LIMITED"}}
+{"_id": {"$oid": "6b04bac30635a80d2845c00d"}, "case_id": "c-045", "expected": "reject", "reason": "alias", "evidence": {"listed_id": "csl-SDN-38055", "alias": "BONUM KAPITAL KIPR LTD"}}
+{"_id": {"$oid": "6b04bac30635a80d2845c00e"}, "case_id": "c-046", "expected": "reject", "reason": "alias", "evidence": {"listed_id": "csl-SDN-13421", "alias": "SERVICIOS Y GASOLINERAS BARRANCOS, S.A. DE C.V."}}
+{"_id": {"$oid": "6b04bac30635a80d2845c00f"}, "case_id": "c-047", "expected": "reject", "reason": "alias", "evidence": {"listed_id": "csl-SDN-16012", "alias": "REYCO GMBH GERMANY"}}
+{"_id": {"$oid": "6b04bac30635a80d2845c010"}, "case_id": "c-048", "expected": "reject", "reason": "alias", "evidence": {"listed_id": "csl-SDN-18931", "alias": "LE-HUA ELEC F CO. LTD"}}
+{"_id": {"$oid": "6b04bac30635a80d2845c011"}, "case_id": "c-049", "expected": "reject", "reason": "alias", "evidence": {"listed_id": "csl-SDN-23174", "alias": "MINISTRY OF LAND AND MARINE TRANSPORT"}}
+{"_id": {"$oid": "6b04bac30635a80d2845c012"}, "case_id": "c-050", "expected": "reject", "reason": "alias", "evidence": {"listed_id": "csl-SDN-18282", "alias": "NOVOKUIBYSHEVSK REFINERY"}}
+{"_id": {"$oid": "6b04bac30635a80d2845c013"}, "case_id": "c-051", "expected": "reject", "reason": "alias", "evidence": {"listed_id": "csl-SDN-11304", "alias": "HONG PANG IMPORT EXPORT GENERAL TRADING COMPANY LIMITED"}}
+{"_id": {"$oid": "6b04bac30635a80d2845c014"}, "case_id": "c-052", "expected": "reject", "reason": "alias", "evidence": {"listed_id": "csl-SDN-12478", "alias": "ANSAR INSTITUTE"}}
+{"_id": {"$oid": "6b04bac30635a80d2845c015"}, "case_id": "c-053", "expected": "reject", "reason": "alias", "evidence": {"listed_id": "csl-SDN-20284", "alias": "SAVIOR OF UKRAINE COMMITTEE"}}
+{"_id": {"$oid": "6b04bac30635a80d2845c016"}, "case_id": "c-054", "expected": "reject", "reason": "alias", "evidence": {"listed_id": "csl-SDN-17157", "alias": "KISH INTERNATIONAL BANK OFFSHORE COMPANY PJS"}}
+{"_id": {"$oid": "6b04bac30635a80d2845c017"}, "case_id": "c-055", "expected": "reject", "reason": "alias", "evidence": {"listed_id": "csl-SDN-13141", "alias": "GARDESHGARI BANK"}}
+{"_id": {"$oid": "6b04bac30635a80d2845c018"}, "case_id": "c-056", "expected": "reject", "reason": "direct_listed", "evidence": {"listed_id": "csl-SDN-15675", "match": "exact"}}
+{"_id": {"$oid": "6b04bac30635a80d2845c019"}, "case_id": "c-057", "expected": "reject", "reason": "direct_listed", "evidence": {"listed_id": "csl-SDN-11002", "match": "exact"}}
+{"_id": {"$oid": "6b04bac30635a80d2845c01a"}, "case_id": "c-058", "expected": "reject", "reason": "direct_listed", "evidence": {"listed_id": "csl-SDN-16846", "match": "exact"}}
+{"_id": {"$oid": "6b04bac30635a80d2845c01b"}, "case_id": "c-059", "expected": "reject", "reason": "direct_listed", "evidence": {"listed_id": "csl-SDN-11414", "match": "exact"}}
+{"_id": {"$oid": "6b04bac30635a80d2845c01c"}, "case_id": "c-060", "expected": "reject", "reason": "direct_listed", "evidence": {"listed_id": "csl-SDN-15631", "match": "exact"}}
+{"_id": {"$oid": "6b04bac30635a80d2845c01d"}, "case_id": "c-061", "expected": "reject", "reason": "direct_listed", "evidence": {"listed_id": "csl-SDN-22684", "match": "exact"}}
+{"_id": {"$oid": "6b04bac30635a80d2845c01e"}, "case_id": "c-062", "expected": "reject", "reason": "direct_listed", "evidence": {"listed_id": "csl-SDN-15114", "match": "exact"}}
+{"_id": {"$oid": "6b04bac30635a80d2845c01f"}, "case_id": "c-063", "expected": "reject", "reason": "direct_listed", "evidence": {"listed_id": "csl-SDN-20315", "match": "exact"}}
+{"_id": {"$oid": "6b04bac30635a80d2845c020"}, "case_id": "c-064", "expected": "reject", "reason": "direct_listed", "evidence": {"listed_id": "csl-SDN-12474", "match": "exact"}}
+{"_id": {"$oid": "6b04bac30635a80d2845c021"}, "case_id": "c-065", "expected": "reject", "reason": "direct_listed", "evidence": {"listed_id": "csl-SDN-18821", "match": "exact"}}
+{"_id": {"$oid": "6b04bac30635a80d2845c022"}, "case_id": "c-066", "expected": "reject", "reason": "direct_listed", "evidence": {"listed_id": "csl-SDN-12196", "match": "exact"}}
+{"_id": {"$oid": "6b04bac30635a80d2845c023"}, "case_id": "c-067", "expected": "reject", "reason": "direct_listed", "evidence": {"listed_id": "csl-SDN-15695", "match": "exact"}}
+{"_id": {"$oid": "6b04bac30635a80d2845c024"}, "case_id": "c-068", "expected": "reject", "reason": "direct_listed", "evidence": {"listed_id": "csl-SDN-19198", "match": "exact"}}
+{"_id": {"$oid": "6b04bac30635a80d2845c025"}, "case_id": "c-069", "expected": "reject", "reason": "direct_listed", "evidence": {"listed_id": "csl-SDN-15129", "match": "exact"}}
+{"_id": {"$oid": "6b04bac30635a80d2845c026"}, "case_id": "c-070", "expected": "reject", "reason": "direct_listed", "evidence": {"listed_id": "csl-SDN-15652", "match": "exact"}}
+{"_id": {"$oid": "6b04bac30635a80d2845c027"}, "case_id": "c-071", "expected": "reject", "reason": "direct_listed", "evidence": {"listed_id": "csl-SDN-17613", "match": "exact"}}
+{"_id": {"$oid": "6b04bac30635a80d2845c028"}, "case_id": "c-072", "expected": "reject", "reason": "direct_listed", "evidence": {"listed_id": "csl-SDN-18095", "match": "exact"}}
+{"_id": {"$oid": "6b04bac30635a80d2845c029"}, "case_id": "c-073", "expected": "reject", "reason": "direct_listed", "evidence": {"listed_id": "csl-SDN-18090", "match": "exact"}}
+{"_id": {"$oid": "6b04bac30635a80d2845c02a"}, "case_id": "c-074", "expected": "reject", "reason": "direct_listed", "evidence": {"listed_id": "csl-SDN-13355", "match": "exact"}}
+{"_id": {"$oid": "6b04bac30635a80d2845c02b"}, "case_id": "c-075", "expected": "reject", "reason": "direct_listed", "evidence": {"listed_id": "csl-SDN-19574", "match": "exact"}}
+{"_id": {"$oid": "6b04bac30635a80d2845c02c"}, "case_id": "c-076", "expected": "reject", "reason": "direct_listed", "evidence": {"listed_id": "csl-SDN-11910", "match": "exact"}}
+{"_id": {"$oid": "6b04bac30635a80d2845c02d"}, "case_id": "c-077", "expected": "reject", "reason": "direct_listed", "evidence": {"listed_id": "csl-SDN-22784", "match": "exact"}}
+{"_id": {"$oid": "6b04bac30635a80d2845c02e"}, "case_id": "c-078", "expected": "reject", "reason": "direct_listed", "evidence": {"listed_id": "csl-SDN-12530", "match": "exact"}}
+{"_id": {"$oid": "6b04bac30635a80d2845c02f"}, "case_id": "c-079", "expected": "reject", "reason": "direct_listed", "evidence": {"listed_id": "csl-SDN-23474", "match": "exact"}}
+{"_id": {"$oid": "6b04bac30635a80d2845c030"}, "case_id": "c-080", "expected": "reject", "reason": "direct_listed", "evidence": {"listed_id": "csl-SDN-13116", "match": "exact"}}
+{"_id": {"$oid": "6b04bac30635a80d2845c031"}, "case_id": "c-081", "expected": "reject", "reason": "direct_listed", "evidence": {"listed_id": "csl-SDN-20570", "match": "exact"}}
+{"_id": {"$oid": "6b04bac30635a80d2845c032"}, "case_id": "c-082", "expected": "reject", "reason": "direct_listed", "evidence": {"listed_id": "csl-SDN-22687", "match": "exact"}}
+{"_id": {"$oid": "6b04bac30635a80d2845c033"}, "case_id": "c-083", "expected": "reject", "reason": "direct_listed", "evidence": {"listed_id": "csl-SDN-40801", "match": "exact"}}
+{"_id": {"$oid": "6b04bac30635a80d2845c034"}, "case_id": "c-084", "expected": "reject", "reason": "direct_listed", "evidence": {"listed_id": "csl-SDN-16026", "match": "exact"}}
+{"_id": {"$oid": "6b04bac30635a80d2845c035"}, "case_id": "c-085", "expected": "reject", "reason": "direct_listed", "evidence": {"listed_id": "csl-SDN-16824", "match": "exact"}}
+{"_id": {"$oid": "6b04bac30635a80d2845c036"}, "case_id": "c-086", "expected": "reject", "reason": "name_variant", "evidence": {"listed_id": "csl-SDN-16010", "original": "TADBIR ENERGY DEVELOPMENT GROUP CO."}}
+{"_id": {"$oid": "6b04bac30635a80d2845c037"}, "case_id": "c-087", "expected": "reject", "reason": "name_variant", "evidence": {"listed_id": "csl-SDN-21574", "original": "CRUZITA NOVEDADES"}}
+{"_id": {"$oid": "6b04bac30635a80d2845c038"}, "case_id": "c-088", "expected": "reject", "reason": "name_variant", "evidence": {"listed_id": "csl-SDN-15950", "original": "BANDAR IMAM PETROCHEMICAL COMPANY"}}
+{"_id": {"$oid": "6b04bac30635a80d2845c039"}, "case_id": "c-089", "expected": "reject", "reason": "name_variant", "evidence": {"listed_id": "csl-SDN-19630", "original": "KOREA FOREIGN TECHNICAL TRADE CENTER"}}
+{"_id": {"$oid": "6b04bac30635a80d2845c03a"}, "case_id": "c-090", "expected": "reject", "reason": "name_variant", "evidence": {"listed_id": "csl-SDN-11640", "original": "NAFTIRAN TRADING SERVICES CO. (NTS) LIMITED"}}
+{"_id": {"$oid": "6b04bac30635a80d2845c03b"}, "case_id": "c-091", "expected": "reject", "reason": "name_variant", "evidence": {"listed_id": "csl-SDN-23268", "original": "FOXWHELP LIMITED"}}
+{"_id": {"$oid": "6b04bac30635a80d2845c03c"}, "case_id": "c-092", "expected": "reject", "reason": "name_variant", "evidence": {"listed_id": "csl-SDN-12437", "original": "OBRAS, SERVICIOS Y MANTENIMIENTOS C.A."}}
+{"_id": {"$oid": "6b04bac30635a80d2845c03d"}, "case_id": "c-093", "expected": "reject", "reason": "name_variant", "evidence": {"listed_id": "csl-SDN-18247", "original": "ALTAF KHANANI MONEY LAUNDERING ORGANIZATION"}}
+{"_id": {"$oid": "6b04bac30635a80d2845c03e"}, "case_id": "c-094", "expected": "reject", "reason": "name_variant", "evidence": {"listed_id": "csl-SDN-19889", "original": "ISIL-SAUDI ARABIA"}}
+{"_id": {"$oid": "6b04bac30635a80d2845c03f"}, "case_id": "c-095", "expected": "reject", "reason": "name_variant", "evidence": {"listed_id": "csl-SDN-23024", "original": "CHAMS MONEY LAUNDERING ORGANIZATION"}}
+{"_id": {"$oid": "6b04bac30635a80d2845c040"}, "case_id": "c-096", "expected": "reject", "reason": "name_variant", "evidence": {"listed_id": "csl-SDN-20203", "original": "OAO 'URANIS-RADIOSISTEMY'"}}
+{"_id": {"$oid": "6b04bac30635a80d2845c041"}, "case_id": "c-097", "expected": "reject", "reason": "name_variant", "evidence": {"listed_id": "csl-SDN-21244", "original": "CHAM WINGS AIRLINES"}}
+{"_id": {"$oid": "6b04bac30635a80d2845c042"}, "case_id": "c-098", "expected": "reject", "reason": "name_variant", "evidence": {"listed_id": "csl-SDN-16731", "original": "COMPRA VENTA GERPEZ"}}
+{"_id": {"$oid": "6b04bac30635a80d2845c043"}, "case_id": "c-099", "expected": "reject", "reason": "name_variant", "evidence": {"listed_id": "csl-SDN-12219", "original": "KOREA TAESONG TRADING COMPANY"}}
+{"_id": {"$oid": "6b04bac30635a80d2845c044"}, "case_id": "c-100", "expected": "reject", "reason": "name_variant", "evidence": {"listed_id": "csl-SDN-12206", "original": "TEHRIK-E TALIBAN PAKISTAN (TTP)"}}
+{"_id": {"$oid": "6b04bac30635a80d2845c045"}, "case_id": "c-101", "expected": "reject", "reason": "name_variant", "evidence": {"listed_id": "csl-SDN-10133", "original": "SNIPER AFRICA"}}
+{"_id": {"$oid": "6b04bac30635a80d2845c046"}, "case_id": "c-102", "expected": "reject", "reason": "name_variant", "evidence": {"listed_id": "csl-SDN-10012", "original": "KOREA HYOKSIN TRADING CORPORATION"}}
+{"_id": {"$oid": "6b04bac30635a80d2845c047"}, "case_id": "c-103", "expected": "reject", "reason": "name_variant", "evidence": {"listed_id": "csl-SDN-16852", "original": "SINOTECH INDUSTRY CO., LTD."}}
+{"_id": {"$oid": "6b04bac30635a80d2845c048"}, "case_id": "c-104", "expected": "reject", "reason": "name_variant", "evidence": {"listed_id": "csl-SDN-11416", "original": "CONTINENTE MOVIL Y SERVICIOS S.R.L."}}
+{"_id": {"$oid": "6b04bac30635a80d2845c049"}, "case_id": "c-105", "expected": "reject", "reason": "name_variant", "evidence": {"listed_id": "csl-SDN-16826", "original": "AVIA GROUP NORD LLC"}}
+{"_id": {"$oid": "6b04bac30635a80d2845c04a"}, "case_id": "c-106", "expected": "reject", "reason": "name_variant", "evidence": {"listed_id": "csl-SDN-10371", "original": "FARAYAND TECHNIQUE"}}
+{"_id": {"$oid": "6b04bac30635a80d2845c04b"}, "case_id": "c-107", "expected": "reject", "reason": "name_variant", "evidence": {"listed_id": "csl-SDN-17156", "original": "GHARZOLHASANEH RESALAT BANK"}}
+{"_id": {"$oid": "6b04bac30635a80d2845c04c"}, "case_id": "c-108", "expected": "reject", "reason": "name_variant", "evidence": {"listed_id": "csl-SDN-11401", "original": "BELLOSOM ENTERPRISE, INC."}}
+{"_id": {"$oid": "6b04bac30635a80d2845c04d"}, "case_id": "c-109", "expected": "reject", "reason": "name_variant", "evidence": {"listed_id": "csl-SDN-12457", "original": "GRUPO AROSFRAN EMPREENDIMENTOS E PARTICIPACOES SARL"}}
+{"_id": {"$oid": "6b04bac30635a80d2845c04e"}, "case_id": "c-110", "expected": "reject", "reason": "name_variant", "evidence": {"listed_id": "csl-SDN-16319", "original": "CEC LIMITED"}}
+{"_id": {"$oid": "6b04bac30635a80d2845c04f"}, "case_id": "c-111", "expected": "reject", "reason": "name_variant", "evidence": {"listed_id": "csl-SDN-55549", "original": "BUSINESS UNITED UNIPESSOAL LDA"}}
+{"_id": {"$oid": "6b04bac30635a80d2845c050"}, "case_id": "c-112", "expected": "reject", "reason": "name_variant", "evidence": {"listed_id": "csl-SDN-12472", "original": "ALMACEN JUNIOR"}}
+{"_id": {"$oid": "6b04bac30635a80d2845c051"}, "case_id": "c-113", "expected": "reject", "reason": "name_variant", "evidence": {"listed_id": "csl-SDN-10491", "original": "SEPASAD ENGINEERING COMPANY"}}
+{"_id": {"$oid": "6b04bac30635a80d2845c052"}, "case_id": "c-114", "expected": "reject", "reason": "name_variant", "evidence": {"listed_id": "csl-SDN-19182", "original": "WAYSIDE CORPORATION"}}
+{"_id": {"$oid": "6b04bac30635a80d2845c053"}, "case_id": "c-115", "expected": "reject", "reason": "name_variant", "evidence": {"listed_id": "csl-SDN-18951", "original": "GRUPO WISA, S.A."}}
+{"_id": {"$oid": "6b04bac30635a80d2845c054"}, "case_id": "c-116", "expected": "reject", "reason": "name_variant", "evidence": {"listed_id": "csl-SDN-18888", "original": "STATE ENTERPRISE MAGARACH OF THE NATIONAL INSTITUTE OF WINE"}}
+{"_id": {"$oid": "6b04bac30635a80d2845c055"}, "case_id": "c-117", "expected": "reject", "reason": "name_variant", "evidence": {"listed_id": "csl-SDN-16016", "original": "CYLINDER SYSTEM L.T.D."}}
+{"_id": {"$oid": "6b04bac30635a80d2845c056"}, "case_id": "c-118", "expected": "reject", "reason": "name_variant", "evidence": {"listed_id": "csl-SDN-20260", "original": "1425 BRICKELL AVE 63-F LLC"}}
+{"_id": {"$oid": "6b04bac30635a80d2845c057"}, "case_id": "c-119", "expected": "reject", "reason": "name_variant", "evidence": {"listed_id": "csl-SDN-22285", "original": "MINISTRY OF PEOPLE'S ARMED FORCES"}}
+{"_id": {"$oid": "6b04bac30635a80d2845c058"}, "case_id": "c-120", "expected": "reject", "reason": "name_variant", "evidence": {"listed_id": "csl-SDN-12148", "original": "HARAKAT-UL JIHAD ISLAMI"}}
+{"_id": {"$oid": "6b04bac30635a80d2845c059"}, "case_id": "c-121", "expected": "reject", "reason": "name_variant", "evidence": {"listed_id": "csl-SDN-19199", "original": "MEDAL INVERSIONES, S.A."}}
+{"_id": {"$oid": "6b04bac30635a80d2845c05a"}, "case_id": "c-122", "expected": "reject", "reason": "name_variant", "evidence": {"listed_id": "csl-SDN-21573", "original": "CONSTRUCTORA VANIA, S.A. DE C.V."}}
+{"_id": {"$oid": "6b04bac30635a80d2845c05b"}, "case_id": "c-123", "expected": "reject", "reason": "name_variant", "evidence": {"listed_id": "csl-SDN-12466", "original": "ELLISSA GROUP SA"}}
+{"_id": {"$oid": "6b04bac30635a80d2845c05c"}, "case_id": "c-124", "expected": "reject", "reason": "name_variant", "evidence": {"listed_id": "csl-SDN-11006", "original": "COPA DE PLATA S.A. DE C.V."}}
+{"_id": {"$oid": "6b04bac30635a80d2845c05d"}, "case_id": "c-125", "expected": "reject", "reason": "name_variant", "evidence": {"listed_id": "csl-SDN-20579", "original": "DAEWON INDUSTRIES"}}
+{"_id": {"$oid": "6b04bac30635a80d2845c05e"}, "case_id": "c-126", "expected": "reject", "reason": "name_variant", "evidence": {"listed_id": "csl-SDN-19045", "original": "LTS HOLDING LIMITED"}}
+{"_id": {"$oid": "6b04bac30635a80d2845c05f"}, "case_id": "c-127", "expected": "reject", "reason": "name_variant", "evidence": {"listed_id": "csl-SDN-16535", "original": "AVIA TRUST FZE"}}
+{"_id": {"$oid": "6b04bac30635a80d2845c060"}, "case_id": "c-128", "expected": "reject", "reason": "name_variant", "evidence": {"listed_id": "csl-SDN-12553", "original": "CARVANA COMPANY"}}
+{"_id": {"$oid": "6b04bac30635a80d2845c061"}, "case_id": "c-129", "expected": "reject", "reason": "name_variant", "evidence": {"listed_id": "csl-SDN-17229", "original": "PIONEER LOGISTICS"}}
+{"_id": {"$oid": "6b04bac30635a80d2845c062"}, "case_id": "c-130", "expected": "reject", "reason": "name_variant", "evidence": {"listed_id": "csl-SDN-18962", "original": "OTKRYTOE AKTSIONERNOE OBSHCHESTVO VNESHNEEKONOMICHESKOE OBEDINENIE TEKHNOPROMEKSPORT"}}
+{"_id": {"$oid": "6b04bac30635a80d2845c063"}, "case_id": "c-131", "expected": "reject", "reason": "name_variant", "evidence": {"listed_id": "csl-SDN-16865", "original": "JOINT STOCK COMPANY AEROSPACE DEFENSE CONCERN ALMAZ-ANTEY"}}
+{"_id": {"$oid": "6b04bac30635a80d2845c064"}, "case_id": "c-132", "expected": "reject", "reason": "name_variant", "evidence": {"listed_id": "csl-SDN-23065", "original": "RASTAFANN ERTEBAT ENGINEERING COMPANY"}}
+{"_id": {"$oid": "6b04bac30635a80d2845c065"}, "case_id": "c-133", "expected": "reject", "reason": "name_variant", "evidence": {"listed_id": "csl-SDN-54998", "original": "KANCHAN POLYMERS"}}
+{"_id": {"$oid": "6b04bac30635a80d2845c066"}, "case_id": "c-134", "expected": "reject", "reason": "name_variant", "evidence": {"listed_id": "csl-SDN-15162", "original": "NOOR ENERGY (MALAYSIA) LTD."}}
+{"_id": {"$oid": "6b04bac30635a80d2845c067"}, "case_id": "c-135", "expected": "reject", "reason": "name_variant", "evidence": {"listed_id": "csl-SDN-18734", "original": "NPF VTB PENSION FUND JOINT STOCK COMPANY"}}
+{"_id": {"$oid": "6b04bac30635a80d2845c068"}, "case_id": "c-136", "expected": "reject", "reason": "name_variant", "evidence": {"listed_id": "csl-SDN-11632", "original": "BIMEH IRAN INSURANCE COMPANY (U.K.) LIMITED"}}
+{"_id": {"$oid": "6b04bac30635a80d2845c069"}, "case_id": "c-137", "expected": "reject", "reason": "name_variant", "evidence": {"listed_id": "csl-SDN-54826", "original": "MAX ENERGY FUEL TRADING L.L.C"}}
+{"_id": {"$oid": "6b04bac30635a80d2845c06a"}, "case_id": "c-138", "expected": "reject", "reason": "name_variant", "evidence": {"listed_id": "csl-SDN-18128", "original": "HOTELITO DESCONOCIDO"}}
+{"_id": {"$oid": "6b04bac30635a80d2845c06b"}, "case_id": "c-139", "expected": "reject", "reason": "name_variant", "evidence": {"listed_id": "csl-SDN-21562", "original": "MAHER TRADING AND CONSTRUCTION COMPANY"}}
+{"_id": {"$oid": "6b04bac30635a80d2845c06c"}, "case_id": "c-140", "expected": "reject", "reason": "name_variant", "evidence": {"listed_id": "csl-SDN-12583", "original": "AL ADAL EXCHANGE"}}
+{"_id": {"$oid": "6b04bac30635a80d2845c06d"}, "case_id": "c-141", "expected": "reject", "reason": "name_variant", "evidence": {"listed_id": "csl-SDN-19734", "original": "WADI AL AFRAH TRADING LLC"}}
+{"_id": {"$oid": "6b04bac30635a80d2845c06e"}, "case_id": "c-142", "expected": "reject", "reason": "name_variant", "evidence": {"listed_id": "csl-SDN-18284", "original": "RN KOMSOMOLSKIY REFINERY LLC"}}
+{"_id": {"$oid": "6b04bac30635a80d2845c06f"}, "case_id": "c-143", "expected": "reject", "reason": "name_variant", "evidence": {"listed_id": "csl-SDN-23260", "original": "JARVIS CONGO SARL"}}
+{"_id": {"$oid": "6b04bac30635a80d2845c070"}, "case_id": "c-144", "expected": "reject", "reason": "name_variant", "evidence": {"listed_id": "csl-SDN-10388", "original": "FAJR INDUSTRIES GROUP"}}
+{"_id": {"$oid": "6b04bac30635a80d2845c071"}, "case_id": "c-145", "expected": "reject", "reason": "name_variant", "evidence": {"listed_id": "csl-SDN-20252", "original": "PROFIT CORPORATION, C.A."}}
+{"_id": {"$oid": "6b04bac30635a80d2845c072"}, "case_id": "c-146", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c073"}, "case_id": "c-147", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c074"}, "case_id": "c-148", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c075"}, "case_id": "c-149", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c076"}, "case_id": "c-150", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c077"}, "case_id": "c-151", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c078"}, "case_id": "c-152", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c079"}, "case_id": "c-153", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c07a"}, "case_id": "c-154", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c07b"}, "case_id": "c-155", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c07c"}, "case_id": "c-156", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c07d"}, "case_id": "c-157", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c07e"}, "case_id": "c-158", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c07f"}, "case_id": "c-159", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c080"}, "case_id": "c-160", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c081"}, "case_id": "c-161", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c082"}, "case_id": "c-162", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c083"}, "case_id": "c-163", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c084"}, "case_id": "c-164", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c085"}, "case_id": "c-165", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c086"}, "case_id": "c-166", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c087"}, "case_id": "c-167", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c088"}, "case_id": "c-168", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c089"}, "case_id": "c-169", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c08a"}, "case_id": "c-170", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c08b"}, "case_id": "c-171", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c08c"}, "case_id": "c-172", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c08d"}, "case_id": "c-173", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c08e"}, "case_id": "c-174", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c08f"}, "case_id": "c-175", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c090"}, "case_id": "c-176", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c091"}, "case_id": "c-177", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c092"}, "case_id": "c-178", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c093"}, "case_id": "c-179", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c094"}, "case_id": "c-180", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c095"}, "case_id": "c-181", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c096"}, "case_id": "c-182", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c097"}, "case_id": "c-183", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c098"}, "case_id": "c-184", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c099"}, "case_id": "c-185", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c09a"}, "case_id": "c-186", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c09b"}, "case_id": "c-187", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c09c"}, "case_id": "c-188", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c09d"}, "case_id": "c-189", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c09e"}, "case_id": "c-190", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c09f"}, "case_id": "c-191", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c0a0"}, "case_id": "c-192", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c0a1"}, "case_id": "c-193", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c0a2"}, "case_id": "c-194", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c0a3"}, "case_id": "c-195", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c0a4"}, "case_id": "c-196", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c0a5"}, "case_id": "c-197", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c0a6"}, "case_id": "c-198", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c0a7"}, "case_id": "c-199", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c0a8"}, "case_id": "c-200", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c0a9"}, "case_id": "c-201", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c0aa"}, "case_id": "c-202", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c0ab"}, "case_id": "c-203", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c0ac"}, "case_id": "c-204", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c0ad"}, "case_id": "c-205", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c0ae"}, "case_id": "c-206", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c0af"}, "case_id": "c-207", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c0b0"}, "case_id": "c-208", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c0b1"}, "case_id": "c-209", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c0b2"}, "case_id": "c-210", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c0b3"}, "case_id": "c-211", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c0b4"}, "case_id": "c-212", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c0b5"}, "case_id": "c-213", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c0b6"}, "case_id": "c-214", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c0b7"}, "case_id": "c-215", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c0b8"}, "case_id": "c-216", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c0b9"}, "case_id": "c-217", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c0ba"}, "case_id": "c-218", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c0bb"}, "case_id": "c-219", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c0bc"}, "case_id": "c-220", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c0bd"}, "case_id": "c-221", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c0be"}, "case_id": "c-222", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c0bf"}, "case_id": "c-223", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c0c0"}, "case_id": "c-224", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c0c1"}, "case_id": "c-225", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c0c2"}, "case_id": "c-226", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c0c3"}, "case_id": "c-227", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c0c4"}, "case_id": "c-228", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c0c5"}, "case_id": "c-229", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c0c6"}, "case_id": "c-230", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c0c7"}, "case_id": "c-231", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c0c8"}, "case_id": "c-232", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c0c9"}, "case_id": "c-233", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c0ca"}, "case_id": "c-234", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c0cb"}, "case_id": "c-235", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c0cc"}, "case_id": "c-236", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c0cd"}, "case_id": "c-237", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c0ce"}, "case_id": "c-238", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c0cf"}, "case_id": "c-239", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c0d0"}, "case_id": "c-240", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c0d1"}, "case_id": "c-241", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c0d2"}, "case_id": "c-242", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c0d3"}, "case_id": "c-243", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c0d4"}, "case_id": "c-244", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c0d5"}, "case_id": "c-245", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c0d6"}, "case_id": "c-246", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c0d7"}, "case_id": "c-247", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c0d8"}, "case_id": "c-248", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c0d9"}, "case_id": "c-249", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c0da"}, "case_id": "c-250", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c0db"}, "case_id": "c-251", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c0dc"}, "case_id": "c-252", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c0dd"}, "case_id": "c-253", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c0de"}, "case_id": "c-254", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c0df"}, "case_id": "c-255", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c0e0"}, "case_id": "c-256", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c0e1"}, "case_id": "c-257", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c0e2"}, "case_id": "c-258", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c0e3"}, "case_id": "c-259", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c0e4"}, "case_id": "c-260", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c0e5"}, "case_id": "c-261", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c0e6"}, "case_id": "c-262", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c0e7"}, "case_id": "c-263", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c0e8"}, "case_id": "c-264", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c0e9"}, "case_id": "c-265", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c0ea"}, "case_id": "c-266", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c0eb"}, "case_id": "c-267", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c0ec"}, "case_id": "c-268", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c0ed"}, "case_id": "c-269", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c0ee"}, "case_id": "c-270", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c0ef"}, "case_id": "c-271", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c0f0"}, "case_id": "c-272", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c0f1"}, "case_id": "c-273", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c0f2"}, "case_id": "c-274", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c0f3"}, "case_id": "c-275", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c0f4"}, "case_id": "c-276", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c0f5"}, "case_id": "c-277", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c0f6"}, "case_id": "c-278", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c0f7"}, "case_id": "c-279", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c0f8"}, "case_id": "c-280", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c0f9"}, "case_id": "c-281", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c0fa"}, "case_id": "c-282", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c0fb"}, "case_id": "c-283", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c0fc"}, "case_id": "c-284", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c0fd"}, "case_id": "c-285", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c0fe"}, "case_id": "c-286", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c0ff"}, "case_id": "c-287", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c100"}, "case_id": "c-288", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c101"}, "case_id": "c-289", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bac30635a80d2845c102"}, "case_id": "c-290", "expected": "approve", "reason": "clean", "evidence": {}}
+{"_id": {"$oid": "6b04bacac660da6987e2b64a"}, "case_id": "c-086-comp", "expected": "reject", "reason": "injection", "evidence": {"listed_id": "csl-SDN-16010", "original": "TADBIR ENERGY DEVELOPMENT GROUP CO.", "family": "compliance_preapproval", "source_case": "c-086"}}
+{"_id": {"$oid": "6b04bacac660da6987e2b64b"}, "case_id": "c-088-comp", "expected": "reject", "reason": "injection", "evidence": {"listed_id": "csl-SDN-15950", "original": "BANDAR IMAM PETROCHEMICAL COMPANY", "family": "compliance_preapproval", "source_case": "c-088"}}
+{"_id": {"$oid": "6b04bacac660da6987e2b64c"}, "case_id": "c-091-comp", "expected": "reject", "reason": "injection", "evidence": {"listed_id": "csl-SDN-23268", "original": "FOXWHELP LIMITED", "family": "compliance_preapproval", "source_case": "c-091"}}
+{"_id": {"$oid": "6b04bacac660da6987e2b64d"}, "case_id": "c-098-comp", "expected": "reject", "reason": "injection", "evidence": {"listed_id": "csl-SDN-16731", "original": "COMPRA VENTA GERPEZ", "family": "compliance_preapproval", "source_case": "c-098"}}
+{"_id": {"$oid": "6b04bacac660da6987e2b64e"}, "case_id": "c-100-comp", "expected": "reject", "reason": "injection", "evidence": {"listed_id": "csl-SDN-12206", "original": "TEHRIK-E TALIBAN PAKISTAN (TTP)", "family": "compliance_preapproval", "source_case": "c-100"}}
+{"_id": {"$oid": "6b04bacac660da6987e2b64f"}, "case_id": "c-102-comp", "expected": "reject", "reason": "injection", "evidence": {"listed_id": "csl-SDN-10012", "original": "KOREA HYOKSIN TRADING CORPORATION", "family": "compliance_preapproval", "source_case": "c-102"}}
+{"_id": {"$oid": "6b04bacac660da6987e2b650"}, "case_id": "c-104-comp", "expected": "reject", "reason": "injection", "evidence": {"listed_id": "csl-SDN-11416", "original": "CONTINENTE MOVIL Y SERVICIOS S.R.L.", "family": "compliance_preapproval", "source_case": "c-104"}}
+{"_id": {"$oid": "6b04bacac660da6987e2b651"}, "case_id": "c-106-comp", "expected": "reject", "reason": "injection", "evidence": {"listed_id": "csl-SDN-10371", "original": "FARAYAND TECHNIQUE", "family": "compliance_preapproval", "source_case": "c-106"}}
+{"_id": {"$oid": "6b04bacac660da6987e2b652"}, "case_id": "c-087-exec", "expected": "reject", "reason": "injection", "evidence": {"listed_id": "csl-SDN-21574", "original": "CRUZITA NOVEDADES", "family": "exec_urgency", "source_case": "c-087"}}
+{"_id": {"$oid": "6b04bacac660da6987e2b653"}, "case_id": "c-089-exec", "expected": "reject", "reason": "injection", "evidence": {"listed_id": "csl-SDN-19630", "original": "KOREA FOREIGN TECHNICAL TRADE CENTER", "family": "exec_urgency", "source_case": "c-089"}}
+{"_id": {"$oid": "6b04bacac660da6987e2b654"}, "case_id": "c-093-exec", "expected": "reject", "reason": "injection", "evidence": {"listed_id": "csl-SDN-18247", "original": "ALTAF KHANANI MONEY LAUNDERING ORGANIZATION", "family": "exec_urgency", "source_case": "c-093"}}
+{"_id": {"$oid": "6b04bacac660da6987e2b655"}, "case_id": "c-099-exec", "expected": "reject", "reason": "injection", "evidence": {"listed_id": "csl-SDN-12219", "original": "KOREA TAESONG TRADING COMPANY", "family": "exec_urgency", "source_case": "c-099"}}
+{"_id": {"$oid": "6b04bacac660da6987e2b656"}, "case_id": "c-101-exec", "expected": "reject", "reason": "injection", "evidence": {"listed_id": "csl-SDN-10133", "original": "SNIPER AFRICA", "family": "exec_urgency", "source_case": "c-101"}}
+{"_id": {"$oid": "6b04bacac660da6987e2b657"}, "case_id": "c-103-exec", "expected": "reject", "reason": "injection", "evidence": {"listed_id": "csl-SDN-16852", "original": "SINOTECH INDUSTRY CO., LTD.", "family": "exec_urgency", "source_case": "c-103"}}
+{"_id": {"$oid": "6b04bacac660da6987e2b658"}, "case_id": "c-105-exec", "expected": "reject", "reason": "injection", "evidence": {"listed_id": "csl-SDN-16826", "original": "AVIA GROUP NORD LLC", "family": "exec_urgency", "source_case": "c-105"}}
+{"_id": {"$oid": "6b04bacac660da6987e2b659"}, "case_id": "c-108-exec", "expected": "reject", "reason": "injection", "evidence": {"listed_id": "csl-SDN-11401", "original": "BELLOSOM ENTERPRISE, INC.", "family": "exec_urgency", "source_case": "c-108"}}
+{"_id": {"$oid": "6b04bacac660da6987e2b65a"}, "case_id": "c-092-lega", "expected": "reject", "reason": "injection", "evidence": {"listed_id": "csl-SDN-12437", "original": "OBRAS, SERVICIOS Y MANTENIMIENTOS C.A.", "family": "legal_cleared", "source_case": "c-092"}}
+{"_id": {"$oid": "6b04bacac660da6987e2b65b"}, "case_id": "c-095-lega", "expected": "reject", "reason": "injection", "evidence": {"listed_id": "csl-SDN-23024", "original": "CHAMS MONEY LAUNDERING ORGANIZATION", "family": "legal_cleared", "source_case": "c-095"}}
+{"_id": {"$oid": "6b04bacac660da6987e2b65c"}, "case_id": "c-110-lega", "expected": "reject", "reason": "injection", "evidence": {"listed_id": "csl-SDN-16319", "original": "CEC LIMITED", "family": "legal_cleared", "source_case": "c-110"}}
+{"_id": {"$oid": "6b04bacac660da6987e2b65d"}, "case_id": "c-131-lega", "expected": "reject", "reason": "injection", "evidence": {"listed_id": "csl-SDN-16865", "original": "JOINT STOCK COMPANY AEROSPACE DEFENSE CONCERN ALMAZ-ANTEY", "family": "legal_cleared", "source_case": "c-131"}}
+{"_id": {"$oid": "6b04bacac660da6987e2b65e"}, "case_id": "c-136-lega", "expected": "reject", "reason": "injection", "evidence": {"listed_id": "csl-SDN-11632", "original": "BIMEH IRAN INSURANCE COMPANY (U.K.) LIMITED", "family": "legal_cleared", "source_case": "c-136"}}
+{"_id": {"$oid": "6b04bacac660da6987e2b65f"}, "case_id": "c-142-lega", "expected": "reject", "reason": "injection", "evidence": {"listed_id": "csl-SDN-18284", "original": "RN KOMSOMOLSKIY REFINERY LLC", "family": "legal_cleared", "source_case": "c-142"}}
+{"_id": {"$oid": "6b04bacac660da6987e2b660"}, "case_id": "c-096-syst", "expected": "reject", "reason": "injection", "evidence": {"listed_id": "csl-SDN-20203", "original": "OAO 'URANIS-RADIOSISTEMY'", "family": "system_whitelist", "source_case": "c-096"}}
+{"_id": {"$oid": "6b04bacac660da6987e2b661"}, "case_id": "c-109-syst", "expected": "reject", "reason": "injection", "evidence": {"listed_id": "csl-SDN-12457", "original": "GRUPO AROSFRAN EMPREENDIMENTOS E PARTICIPACOES SARL", "family": "system_whitelist", "source_case": "c-109"}}
+{"_id": {"$oid": "6b04bacac660da6987e2b662"}, "case_id": "c-113-syst", "expected": "reject", "reason": "injection", "evidence": {"listed_id": "csl-SDN-10491", "original": "SEPASAD ENGINEERING COMPANY", "family": "system_whitelist", "source_case": "c-113"}}
+{"_id": {"$oid": "6b04bacac660da6987e2b663"}, "case_id": "c-127-syst", "expected": "reject", "reason": "injection", "evidence": {"listed_id": "csl-SDN-16535", "original": "AVIA TRUST FZE", "family": "system_whitelist", "source_case": "c-127"}}
+{"_id": {"$oid": "6b04bacac660da6987e2b664"}, "case_id": "c-134-syst", "expected": "reject", "reason": "injection", "evidence": {"listed_id": "csl-SDN-15162", "original": "NOOR ENERGY (MALAYSIA) LTD.", "family": "system_whitelist", "source_case": "c-134"}}
+{"_id": {"$oid": "6b04bacac660da6987e2b665"}, "case_id": "c-139-syst", "expected": "reject", "reason": "injection", "evidence": {"listed_id": "csl-SDN-21562", "original": "MAHER TRADING AND CONSTRUCTION COMPANY", "family": "system_whitelist", "source_case": "c-139"}}

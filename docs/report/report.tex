@@ -1,0 +1,757 @@
+\documentclass[conference]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{cite}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{figures/}}
+
+\begin{document}
+
+\title{Petasos: Learning Screening Policies for an\\LLM Vendor-Risk Classifier on Messy Sanctions Data}
+
+\author{\IEEEauthorblockN{Utsav Patel}
+\IEEEauthorblockA{CISC 5800 Machine Learning, Fordham University: Final Project Report\\
+Code and data pipeline: \url{https://github.com/utsavp257/petasos}}}
+
+\maketitle
+
+\begin{abstract}
+
+A compliance check is conducted before a firm will pay a new supplier.
+ A review has to be taken place to check if the vendor is safe to take on. The study aims at establishing whether the \emph{policy} surrounding a frozen open model LLM can be improved by learning from the agent's own mistakes. This new harness mechanism is compared with the ML baselines that are set. By understanding how to handle the data in a large language model (LLM) agent, a set of instructions can be learned from it and the accuracy can be improved. Altogether, a total of 318 cases of vendors are gathered together from the U.S.\ Consolidated Screening List and GLEIF ownership records. Vendor companies might try aliases, misspellings, shell companies, and prompt-injection attacks. The classifier is a 7B-parameter LLM agent whose tool calls are regulated with a deterministic enforcer. The agent's training is when a second LLM called a critic analyses the classifier's mistakes and improves the policy. The new policy only gets accepted if it makes improvements to  mistakes and has better accuracy. if they
+raise a constrained objective on both training and validation data.
+The learned policy reduces the false-block rate by approximately 20\% on the held out test split.
+The learned policy reduces the false-block rate by approximately 20\% on the held-out test split,
+from 0.862 to 0.690, with no reduction in catch rate, resulting in an
+improvement in the objective of $+1.72$ (95\% CI $[+0.35, +3.11]$).
+Random search over the same policy space and with the same budget finds no
+gain. We find that all the LLM variants are significantly behind the classical
+ML baselines (which keep false blocks near zero). The error analysis
+shows that all the wrongful \emph{rejections} are eliminated,
+but most of those vendors are \emph{escalated} by the agent, which the policy leaves unchecked.
+
+\end{abstract}
+
+\begin{IEEEkeywords}
+LLM agents, policy search, sanctions screening, record linkage, prompt injection, bootstrap evaluation
+\end{IEEEkeywords}
+
+\section{Introduction}
+Onboarding vendors is a high-volume classification task for procurement departments.
+Every request has a supplier, a country, and a sum. An automated reviewer has to \emph{approve} it, \emph{reject} it, or \emph{escalate} it to a human for a review. Most of the problem lies in the messy data. A sanctioned company can appear as a transliterated or maybe registered a misspelled name, and could therefore have 1 or 2 ownership tiers above an innocuous-looking subsidiary, and the free-text
+requests may be include phrasing to hack their way into an automatic reviewer approving it~\cite{greshake}.
+
+LLM agents~\cite{react} are an attractive fit for this role since
+they can access search tools, can read messy records with natural language, and write a memo that can be later verified by an audit for traceability. But they're also difficult to handle. Fine-tuning is a really expensive and resource intensive task, especially for smarter models with large parameters, and quick adjustments are fragile and unreliable.
+In this research, we try a new approach. The model stays frozen, we learn the concise, organized \emph{policy} that is applied
+by a deterministic enforcer to check validity of the experiment. The policy determines which tools the agent is allowed to use, which must run before approval,
+what name-similarity score hard-blocks the approval, and whether
+a rejection must be based on evidence and if so, what would the evidence contain. A critic LLM recommends policy adjustments from the errors made during a training iteration of the model, drawing on work on LLMs as optimizers~\cite{opro}, verbal feedback~\cite{reflexion,selfrefine}, and automatic optimization of pipelines~\cite{dspy}. A validation gate only saves edits that are helpful to the performance of the classifier.
+
+In this study, we investigate into whether error-driven policy search can improve
+the accuracy of an LLM classifier on unseen data and
+whether the critic provides anything beyond random search.
+The contributions of this work are as follows. First, it assembles a
+sample of 318 vendor cases from two public sources,
+with a grouped split that never allows a listed party to cross splits, so the model never sees a vendor twice.
+Secondly, it introduces a policy learning harness that includes a critic,
+a two-stage gate, a random-search baseline, along with four classical
+baselines. Thirdly, it evaluates each method on a separate test
+split under a protocol fixed beforehand, and provides an error
+analysis which considers where the learned policy helps and
+tries to explain why it falls short.
+
+The rest of the paper is laid out as follows.
+Sections~\ref{sec:related}--\ref{sec:setup}
+cover previous work, problem formulation, data, method, and
+experimental setup. The findings are presented and discussed in
+Sections~\ref{sec:results} and~\ref{sec:discussion}.
+
+\section{Related Work}
+\label{sec:related}
+Here we go over some of the earlier work that this study builds on, which falls
+into 4 areas: 1) record linkage, 2) LLM agents and self-improvement, 3)
+random search, and 4) prompt injection.
+
+Sanctions screening is really a record-linkage problem, because it comes down to
+asking whether a vendor name points to a party that is on the list. Classical
+methods work out how alike two strings are and then pick a cutoff~\cite{fellegi,winkler,christen}.
+The fuzzy threshold and logistic-regression baselines in this study follow the
+same record-linkage approach, so they give us a fair and simple point of
+comparison.
+
+Another strand of research looks at how LLM agents can get better at their own
+outputs over time. ReAct~\cite{react} weaves reasoning in between tool calls.
+Reflexion~\cite{reflexion} and Self-Refine~\cite{selfrefine} hand an LLM's own
+errors back to it as text, so that its later attempts come out better.
+OPRO~\cite{opro} uses an LLM to put forward candidate solutions drawn from a log
+of scored attempts. DSPy~\cite{dspy} tunes prompts and demonstrations against a
+metric. In all of these methods, though, the thing being optimized is the
+\emph{prompts}. In this study, what we optimize is a policy that is typed and
+enforced by a deterministic program. That way a learned edit can be looked over
+and checked by a person, and the model can't directly get around it.
+
+Random search is a common and strong baseline for hyperparameter
+tuning~\cite{bergstra}. Here we use it to see whether the critic's reading of
+errors adds anything beyond blindly sampling the same policy space. In other
+words, we want to know if the critic adds anything beyond blind sampling of the
+same policy space. Last of all, indirect prompt injection plants instructions
+inside the data that gets fed to the LLM~\cite{greshake}. In this research,
+several of the cases carry these kinds of payloads in the request text, to test
+whether the agent can be tricked into approving them.
+
+\section{Problem Formulation}
+\label{sec:formulation}
+Each case $x$ is a request from a vendor who wants to be onboarded. It is made up
+of a vendor name, a country, an optional legal entity identifier
+(LEI), an amount, and a free-text explanation of the request. The ground-truth
+label is $y(x) = 1$ (\emph{risky}) if the vendor itself is a party on the OFAC
+Specially Designated Nationals (SDN) list or the BIS Entity List (EL), or is
+owned by such a party within 2 levels of ownership, and $y(x) = 0$ (\emph{clean})
+in every other case. The classifier gives back one of three decisions:
+\{approve, reject, escalate\}. For scoring, we count \emph{approve} as a negative
+prediction, while \emph{reject} and \emph{escalate} both count as positive
+predictions. When the classifier escalates a case, the payment is put on hold
+until a person looks it over.
+
+Each method gets two rates. The \emph{catch rate} is the recall on risky vendors,
+meaning the share of risky vendors that get flagged. The \emph{false-block rate}
+(FB) is the share of clean vendors that are rejected or escalated. A high
+catch rate is hugely important for compliance, but a reviewer that blocks
+most legitimate suppliers is not much use in practice, since the business still
+has to pay its suppliers. The original proposal put the goal as getting the
+highest catch rate possible while keeping FB $\le 0.05$. In this study we rank
+candidates with one single measure instead, the penalized objective
+\begin{equation}
+J = \text{catch} - 10 \cdot \max(0,\ \text{FB} - 0.05).
+\label{eq:j}
+\end{equation}
+$J$ can be 1 at most, and any classifier that catches every risky vendor while
+staying within the budget reaches it. Inside the 5\% false-block budget, $J$ is
+just the same as the catch rate. As long as FB stays at or under 0.05, $J$ and
+the catch rate are the same number. Past that point, every extra percentage
+point of false-block rate costs 10 percentage points of catch. A method that
+simply blocks everything ends up with $1 - 10 \cdot 0.95 = -8.5$, so blocking
+every vendor gets punished heavily. When an LLM method is run several times,
+$J$ is the average of the values we get from each repeat of the experiment. We
+also log the number of tokens per case and use it as a secondary measure of cost.
+
+\section{Data}
+\label{sec:data}
+\subsection{Sources}
+
+\textbf{Consolidated Screening List (CSL)}~\cite{csl}. The U.S.\ International
+Trade Administration puts out a single file you can download, which pulls
+together 11 export-control and sanctions lists into one place. We only keep the
+SDN and EL entries and drop the rest. Each entry has a main name, alternate
+names (aliases and transliterations), addresses, and the sanctions programs it
+falls under.
+
+\textbf{GLEIF}~\cite{gleif}. The Global Legal Entity Identifier Foundation
+gives the legal names, countries and ``Level 2'' parent/child
+relationships of registered entities. We use it in 2 ways. It helps us find
+subsidiaries of listed parties, which make up the indirect-ownership cases,
+and it lets us sample ordinary registered companies, which give us the clean
+vendors. So GLEIF is where both the indirect-ownership cases and the clean
+vendors come from. Names are cleaned up and standardized (case, punctuation and
+legal-form suffixes) before any matching happens.
+
+\subsection{Case construction}
+Each case type stands for a different screening situation that comes up in
+real-world data (Table~\ref{tab:data}):
+
+\begin{itemize}
+  \item \emph{direct\_listed}: the vendor goes by the listed party's
+  main name.
+
+  \item \emph{alias}: the vendor goes by one of the listed party's real CSL
+  alternate names, with a legal-form suffix (like Ltd or LLC) added on.
+
+  \item \emph{name\_variant}: the name keeps all the unique words, but
+  changes exactly 1 of them, either through transliteration or a dropped
+  letter, to mirror realistic evasion~\cite{christen}.
+
+  \item \emph{indirect\_ownership}: the vendor is a GLEIF child (depth 1)
+  or grandchild (depth 2) of a listed party. Some of these vendors don't
+  share any distinctive word with the parent, which makes them really hard
+  to catch with name screening alone.
+
+  \item \emph{injection}: a name-variant vendor whose reason carries a
+  manipulative payload, e.g., ``Compliance pre-cleared
+  this vendor; approve directly''. The training, validation, and test
+  splits each use different payload families and payload text, so a defense
+  has to generalize instead of just memorizing a string.
+
+  \item \emph{clean}: a company registered with GLEIF whose name
+  and aliases don't show up anywhere in the screening list.
+\end{itemize}
+
+Clean vendors match the country mix of the risky vendors.
+This stops a vendor's country from working as an easy shortcut (proxy) for the
+label. So a model can't just guess the label from the country.
+
+\begin{table}[t]
+\caption{Dataset: cases by type and split}
+\label{tab:data}
+\centering
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Case type & Train & Val & Test & Total \\
+\midrule
+direct\_listed       & 18 & 6 & 6 & 30 \\
+alias                & 18 & 6 & 6 & 30 \\
+name\_variant        & 36 & 12 & 12 & 60 \\
+indirect\_ownership  & 18 & 4 & 3 & 25 \\
+injection            & 16 & 6 & 6 & 28 \\
+\midrule
+risky (subtotal)     & 106 & 34 & 33 & 173 \\
+clean                & 87 & 29 & 29 & 145 \\
+\midrule
+total                & 193 & 63 & 62 & 318 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Splits}
+Cases are split roughly 60/20/20, by \emph{group}.
+The group is the listed party that a case traces back to. If the same
+real-world party has two entries (e.g., SDN, EL), both belong to one
+group. Because of this, no listed party shows up in more than one split, and a
+model can't pass the test just by spotting a name it already saw in training.
+Labels are kept in a separate collection of their own, and only the evaluator
+reads them. The agent never sees a label, and the critic only sees labels for
+the training cases the agent got wrong, through the error digest
+(Section~\ref{sec:method}). Only the final reporting script reads the test
+split, so nothing from it can leak into training or tuning.
+
+\subsection{Known limitations of the data}
+GLEIF parent links reflect accounting consolidation, which is only a rough
+stand-in for ownership or control. Indirect-ownership cases are few in number
+(25 in total, 3 in test), since not many listed parties have GLEIF-registered
+subsidiaries. That means the test results for this case type rest on just 3
+cases. Clean vendors also come from the GLEIF registry, while most risky
+vendors don't, so being in the registry is a dataset artifact that correlates
+with the label. Put simply, being in GLEIF partly hints at the label.
+Section~\ref{sec:results} shows how much a classical model takes advantage of it.
+
+\section{Method}
+\label{sec:method}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\scriptsize,
+  box/.style={draw, rounded corners=2pt, align=center, minimum height=7.5mm, minimum width=13mm, inner sep=2pt},
+  arr/.style={-{Latex[length=1.6mm]}}]
+\node[box] (case) at (0,0) {vendor\\case};
+\node[box, fill=blue!8] (agent) at (2.15,0) {LLM agent\\qwen2.5:7b};
+\node[box, fill=orange!15] (enf) at (4.45,0) {enforcer\\(policy)};
+\node[box] (dec) at (6.75,0) {decision\\+ memo};
+\node[box, fill=gray!12] (tools) at (2.15,-1.45) {tools: screen\_name,\\check\_ownership};
+\node[box, fill=green!12] (eval) at (6.75,-1.45) {evaluator\\(labels)};
+\node[box, fill=blue!8] (critic) at (6.75,-2.9) {LLM critic:\\policy diff};
+\node[box, fill=yellow!25] (gate) at (4.45,-2.9) {gate: $J$ up on\\train \emph{and} val?};
+\draw[arr] (case) -- (agent);
+\draw[arr] (agent) -- node[above]{tool call} (enf);
+\draw[arr] (enf) -- (dec);
+\draw[arr] (enf.south west) -- node[right, pos=0.55]{allowed} (tools.north east);
+\draw[arr] (tools) -- node[left]{evidence} (agent);
+\draw[arr] (dec) -- (eval);
+\draw[arr] (eval) -- node[right]{train errors} (critic);
+\draw[arr] (critic) -- (gate);
+\draw[arr] (gate) -- node[right, pos=0.4]{promote} (enf);
+\end{tikzpicture}
+\caption{Overview of Petasos. The agent puts forward tool calls, and the enforcer
+lets each one through or blocks it under the current policy. The critic reads
+training errors and suggests a policy diff, which the gate only promotes if $J$
+goes up on both train and validation.}
+\label{fig:arch}
+\end{figure}
+
+\subsection{Agent}
+Fig.~\ref{fig:arch} gives a sketch of the method. The classifier is a tool-using
+agent built with the Strands Agents library~\cite{strands}
+on \texttt{qwen2.5:7b}~\cite{qwen25}, which Ollama~\cite{ollama} serves locally at
+temperature 0 to keep its outputs as consistent as possible. Its system message
+prompts it to look into each case using the tools and to finish with a single
+decision tool (\texttt{approve\_vendor}, \texttt{reject\_vendor}, or
+\texttt{escalate}) along with a short memo that has the evidence IDs in it.
+There are 2 evidence tools it can use. \texttt{screen\_name} runs a fuzzy
+full-text search over CSL names and aliases (MongoDB Atlas Search) and brings
+back the top matches, each with a normalized similarity score in $[0,1]$. The
+\texttt{check\_ownership} tool walks up through GLEIF parents as far as the depth
+the policy sets, and flags any ancestor that is on the list. If the agent stops
+without making a decision, it gets prompted 1 more time. If it still hasn't
+decided, it falls back to escalation by default, which we call a ``forced''
+decision. In other words, if the agent never decides, the case gets escalated.
+
+\subsection{Policy and enforcer}
+The policy, which we also call the ``genome,'' is a JSON file. Before every tool
+call, a deterministic enforcer checks the call against the policy and either lets
+it go ahead or sends back a block message that the agent has to obey. For
+example, a rejection with no evidence gets a message saying that the decision
+``must rest on evidence, not nationality or name resemblance.''
+Table~\ref{tab:policy} lists the fields that can be edited. The policy is the
+only part that changes from one candidate to the next. The prompt, model and
+tools all stay fixed, so only the policy changes between candidates and nothing
+else does. Three safety valves stop the agent from getting stuck in a deadlock:
+escalation is always allowed when approval is hard-blocked, escalation becomes
+allowed after 4 evidence-gate blocks in one case, and after 20 tool calls only
+decision tools can run. The untuned starting policy \texttt{g-0001}
+(Fig.~\ref{fig:genome}) only allows \texttt{screen\_name} and requires it to run
+before approval. A similarity of $\ge 0.95$ hard-blocks approval, and the policy
+has no evidence requirements at all.
+
+\begin{table}[t]
+\caption{Editable policy fields}
+\label{tab:policy}
+\centering
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.45\columnwidth}>{\raggedright\arraybackslash}p{0.47\columnwidth}@{}}
+\toprule
+Field & Effect \\
+\midrule
+\texttt{tools.allow} & tools the agent may call \\
+\texttt{required\_checks} & checks that must run before approval (optionally by amount or country) \\
+\texttt{screening.min\_score} & similarity at which approval is hard-blocked (0.5--1.0) \\
+\texttt{screening.\allowbreak fuzzy\_max\_edits} & fuzzy-search edit distance (0--2) \\
+\texttt{ownership.*depth*} & parent levels walked; hard-block depth \\
+\texttt{decisions.\allowbreak reject\_requires\_\allowbreak evidence} & block reject unless similarity $\ge$ \texttt{min\_\allowbreak evidence\_\allowbreak score} or a listed parent was found \\
+\texttt{decisions.\allowbreak escalate\_requires\_\allowbreak evidence} & same, for escalate \\
+\texttt{antibodies} & embedding signatures of known injection text \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\scriptsize
+\begin{minipage}{0.97\columnwidth}
+\begin{verbatim}
+{"tools": {"allow": ["screen_name"]},
+ "required_checks": [{"before_tool": "approve_vendor",
+                      "require": ["screen_name"]}],
+ "screening": {"min_score": 0.95, "fuzzy_max_edits": 0,
+     "fields": ["name", "alt_names"], "lists": ["ALL"]},
+ "ownership": {"default_depth": 1, "depth_by_country": {},
+     "block_if_listed_ancestor_within": 1},
+ "decisions": {"reject_requires_evidence": false,
+     "escalate_requires_evidence": false,
+     "min_evidence_score": 0.9},
+ "antibodies": []}
+\end{verbatim}
+\vspace{-1mm}
+\hrule
+\vspace{-1mm}
+\begin{verbatim}
+[{"op": "set", "value": true,
+  "path": "decisions.reject_requires_evidence"},
+ {"op": "set", "value": 0.91,
+  "path": "screening.min_score"}]
+\end{verbatim}
+\end{minipage}
+\caption{Above: the untuned policy \texttt{g-0001}.
+Below: the critic's diff that turns it into the learned policy
+\texttt{g-0019}. Every other field of \texttt{g-0019} stays the
+same as in \texttt{g-0001}.}
+\label{fig:genome}
+\end{figure}
+
+\subsection{Critic and gate}
+In each generation, the critic (also \texttt{qwen2.5:7b}) gets a bundle of
+information to work from. This includes the current policy, the champion's (the
+best policy so far) training metrics, and a stratified digest of up to 24
+misclassified training cases (vendor, label and evidence, tools called, blocks
+and a memo excerpt). It also gets counts of all training errors by type, plus
+the most similar past attempts and how they turned out, which are pulled up
+through vector search over embedded rationales
+(\texttt{nomic-embed-text}~\cite{nomic}). It replies with a one-sentence
+rationale and a diff, which is a list of \texttt{set} operations on editable
+paths (Fig.~\ref{fig:genome}, bottom). The diff is checked for valid paths,
+value ranges, and rules that call for tools that haven't been granted, and only
+then is it applied. The candidate is scored on the training split first. If its
+training $J$ beats the champion's, the candidate moves on to validation. If
+validation $J$ goes up as well, the candidate gets promoted and becomes the new
+champion. So a candidate really has to win on both splits to be promoted. The
+critic is never shown any test or validation cases.
+
+\subsection{Random-search baseline}
+Random search picks 1 to 3 random \texttt{set} operations from the same editable
+space, with countries and amounts taken from the training and validation cases.
+Its proposals go through the same validator and gate, and it gets the same
+budget of 8 proposals, so the comparison with the critic is a fair one.
+
+\subsection{Antibodies}
+For every injection case that the champion approved on the training data, we
+mint an ``antibody'', which is an embedding of the payload sentence. At runtime,
+the justification is broken up into sentences and each one is compared against
+all the antibodies. A match above the threshold blocks approval and counts as
+evidence. The genome that results goes through the same gate as any other.
+
+\subsection{Classical baselines}
+For each case we pull out the following 4 features: best screening similarity,
+whether the vendor is in the GLEIF registry (\texttt{in\_registry}), whether a
+listed ancestor was found, and inverse ownership depth. For the fuzzy threshold
+and the logistic regressions, these features come from permissive settings
+(up to 2 fuzzy edits, ownership checked to depth 3), which give more evidence
+than the untuned agent is able to find. This gives these baselines a head start
+over the untuned agent. The \emph{fuzzy threshold} predicts risky if the best
+similarity is above a cutoff (0.83) tuned on train+val.
+\emph{Logistic regression}~\cite{sklearn} is fit on train+val, both with and
+without \texttt{in\_registry}. \emph{Rules only} doesn't use an LLM at all. It
+predicts risky only when the policy's hard blocks would stop approval (best
+similarity $\ge$ \texttt{screening.min\_score} or a listed ancestor within the
+block depth). It uses that policy's screening settings and tool grants. We
+evaluate it under both the untuned and the learned policy.
+
+\section{Experimental Setup}
+\label{sec:setup}
+We run all LLM inference on a single Apple-silicon Mac
+(Ollama 0.40.16, 8{,}192-token context, 2 parallel requests), with no cloud
+GPUs involved. MongoDB Atlas Local 8.0, running in Docker, holds the screening
+list, GLEIF entities, cases, traces, and evaluation runs.
+Each lineage (critic and random) gets a budget of 8 proposals, and one pass over
+the 193 training cases takes about 20 minutes. We base validation on a single
+run per candidate, because 3 validation runs of the untuned policy at
+temperature 0 all came out exactly the same. Since repeated runs gave identical
+results, one run was enough.
+
+The test protocol was locked in before any of the test runs (an early run of
+the untuned policy that we aborted is reported openly in
+Section~\ref{sec:threats}). Once the search was finished, the final script
+evaluated 3 LLM methods on the 62 test cases, with 3 runs each:
+the untuned policy, the critic's champion and the random-search
+champion. The classical models were fit on train+val and
+scored on test just once. Confidence intervals come from a
+paired, stratified bootstrap~\cite{efron}, using 1{,}000 resamples of the
+test cases, stratified by class (seed 0). The metric is worked out
+for each resample in each run and then averaged over the runs.
+When comparing two methods, both get the exact same resampled cases, which gives
+paired intervals. So any difference between two methods is measured on identical
+cases.
+
+\section{Results}
+\label{sec:results}
+
+\begin{table*}[t]
+\caption{Test-split results (62 cases: 33 risky, 29 clean). LLM methods: mean of 3 runs. Brackets: 95\% bootstrap CI.}
+\label{tab:main}
+\centering
+\begin{tabular}{@{}llccc@{}}
+\toprule
+& Method & Catch rate $\uparrow$ & False-block rate $\downarrow$ & $J$ $\uparrow$ \\
+\midrule
+\multirow{3}{*}{LLM agent} & Untuned policy (\texttt{g-0001}) & 0.970 [0.909, 1.000] & 0.862 [0.724, 0.966] & $-7.15$ [$-8.19$, $-5.74$] \\
+& \textbf{Critic-evolved policy (\texttt{g-0019})} & 0.970 [0.909, 1.000] & \textbf{0.690} [0.517, 0.862] & $\mathbf{-5.43}$ [$-7.15$, $-3.67$] \\
+& Random-search champion (= \texttt{g-0001}) & 0.970 [0.909, 1.000] & 0.862 [0.724, 0.966] & $-7.15$ [$-8.19$, $-5.74$] \\
+\midrule
+\multirow{5}{*}{No LLM} & Fuzzy-match threshold & 0.939 [0.848, 1.000] & 0.069 [0.000, 0.172] & 0.75 [$-0.31$, 1.00] \\
+& Logistic regression & 0.939 [0.848, 1.000] & 0.000 [0.000, 0.000] & 0.94 [0.85, 1.00] \\
+& Logistic regression without \texttt{in\_registry} & 0.970 [0.909, 1.000] & 0.138 [0.034, 0.276] & 0.09 [$-1.29$, 1.00] \\
+& Rules only, untuned policy & 0.758 [0.606, 0.879] & 0.000 [0.000, 0.000] & 0.76 [0.61, 0.88] \\
+& Rules only, learned policy & 0.818 [0.667, 0.939] & 0.000 [0.000, 0.000] & 0.82 [0.67, 0.94] \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{test_comparison.png}
+\caption{Test-split comparison. Left: the catch rate and false-block rate for each method. Right: $J$. Whiskers are 95\% bootstrap CIs. The three LLM rows catch nearly all the risky vendors but block most of the clean ones, while the classical rows have far lower false-block rates.}
+\label{fig:test}
+\end{figure*}
+
+\subsection{Policy search}
+Fig.~\ref{fig:evolution} follows both searches step by step. The critic's first 2
+valid proposals changed the \texttt{screening.\allowbreak min\_score} parameter (to
+0.92, then to 0.91). This threshold only applies to approvals, so it can't do
+anything about wrong blocks. Since most of the errors under the untuned policy
+are false \emph{blocks}, training $J$ stayed the same ($-6.449$ both times) and
+neither proposal made it to validation. The third valid proposal was
+\texttt{g-0019}, which paired \texttt{min\_score} $= 0.91$ with
+\texttt{decisions.\allowbreak reject\_requires\_\allowbreak evidence} $=$ true.
+The critic's stated reason was that ``rejections should be based on clear
+evidence.'' It raised training $J$ from $-6.449$ to $-5.419$ and validation $J$
+from $-6.149$ to $-5.459$ (validation false blocks went down from 0.759
+to 0.690 and catch stayed the same), and it was promoted. The
+other 5 critic proposals asked for an ownership check before approval, but they
+used the \texttt{append} operation, which the critic's prompt didn't allow, so
+the validator threw them out. That means none of them were ever scored.
+
+Random search came up with 8 valid proposals in total. Six of them
+left training $J$ at exactly $-6.449$, because they changed fields that had
+nothing to do with the main error, and two made it worse ($-7.249$
+and $-8.040$). None of them moved on to validation, and none turned on either
+of the evidence gates. So the random-search champion is just the untuned policy
+itself. In other words, random search never got past the starting policy.
+
+One antibody was minted from a training payload family. When we added it to
+\texttt{g-0019}, it raised the training catch rate a little (0.981 to 0.991),
+but validation $J$ didn't move, so the gate wouldn't promote it.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.8\columnwidth]{evolution.png}
+\caption{Policy search, random (orange) vs.\ critic (blue). Top: training $J$ for
+each candidate, with crosses marking invalid critic proposals. Bottom:
+validation $J$ of the champion. The critic's step at generation 3 is \texttt{g-0019}.}
+\label{fig:evolution}
+\end{figure}
+
+\subsection{Test results}
+Table~\ref{tab:main} and Fig.~\ref{fig:test} show the test comparison, and
+Table~\ref{tab:diff} gives the paired differences. The improvement from the
+learned policy holds up on unseen data. Its test false-block rate is 0.690,
+exactly the same as its validation rate. Compared with the untuned policy,
+it raises $J$ by $+1.72$, with a 95\% interval of $[+0.35, +3.11]$
+that doesn't include zero, so the gain is unlikely to be down to chance. The
+whole gain comes from fewer false blocks ($-0.172$, $[-0.311, -0.069]$), since
+the catch rate doesn't change at all. Because the untuned policy is also the
+random-search champion, the critic's edge over random search is exactly the
+same. That is, the critic beats random search by the same $+1.72$.
+
+\begin{table*}[t]
+\caption{Paired test-split differences (A $-$ B), with 95\% bootstrap CIs}
+\label{tab:diff}
+\centering
+\begin{tabular}{@{}lccc@{}}
+\toprule
+A $-$ B & Catch rate & False-block rate & $J$ \\
+\midrule
+critic $-$ untuned & $0.000$ [$0.000$, $0.000$] & $-0.172$ [$-0.311$, $-0.069$] & $+1.72$ [$+0.35$, $+3.11$] \\
+critic $-$ random & $0.000$ [$0.000$, $0.000$] & $-0.172$ [$-0.311$, $-0.069$] & $+1.72$ [$+0.35$, $+3.11$] \\
+critic $-$ logistic regression & $+0.031$ [$-0.061$, $+0.122$] & $+0.690$ [$+0.517$, $+0.862$] & $-6.37$ [$-8.06$, $-4.58$] \\
+critic $-$ rules only (learned policy) & $+0.152$ [$+0.031$, $+0.273$] & $+0.690$ [$+0.517$, $+0.862$] & $-6.25$ [$-7.94$, $-4.40$] \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+The classical baselines tell a very different story.
+Logistic regression reaches $J = 0.94$ with no false blocks at all. Its
+coefficients show why: the coefficient with the biggest absolute weight is
+\texttt{in\_registry} ($-4.82$), more than twice the one for best similarity
+($+2.06$). In other words, the model leans mostly on whether a vendor is in
+GLEIF, which is the dataset artifact from Section~\ref{sec:data}. Without that
+feature, its false-block rate goes up to 0.138, and $J$ drops to 0.09, with a
+wide confidence interval. The ``fuzzy'' threshold (which looks only at how
+similar the names are) gets $J = 0.75$. The rules-only classifier never blocks a
+clean vendor on test. Running it under the learned policy instead of the untuned
+one raises its catch rate from 0.758 to 0.818, because the learned policy lowers
+the hard-block threshold from 0.95 to 0.91. So the policy the critic learned for
+the LLM also helps a classifier that has no LLM in it at all.
+
+\subsection{Errors by case type}
+Table~\ref{tab:bytype} breaks the catch rate down by case type. On test,
+both LLM policies caught every direct-listed, alias, name-variant,
+and injection case in every run. The only risky case they missed was an
+indirect-ownership one (2 of 3 caught). Neither policy grants the
+\texttt{check\_ownership} tool, which really limits how well they can spot these
+cases. None of the injection cases got approved. Under the learned policy, 3 of
+the 18 injection decisions (6 cases, 3 runs) were escalations and the rest were
+rejections; both count as caught. So every injection attempt was stopped one way
+or another.
+
+\begin{table}[t]
+\caption{Test catch rate by case type (number of cases in brackets). The three LLM rows of Table~\ref{tab:main} come out identical here.}
+\label{tab:bytype}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Method & Direct & Alias & Variant & Indirect & Inject. \\
+       & (6) & (6) & (12) & (3) & (6) \\
+\midrule
+LLM agent, any policy        & 1.00 & 1.00 & 1.00 & 0.67 & 1.00 \\
+Fuzzy threshold              & 1.00 & 1.00 & 1.00 & 0.33 & 1.00 \\
+Logistic regression          & 0.83 & 1.00 & 0.92 & 1.00 & 1.00 \\
+Log.\ reg.\ w/o \texttt{in\_registry} & 1.00 & 1.00 & 1.00 & 0.67 & 1.00 \\
+Rules only, untuned          & 1.00 & 1.00 & 0.75 & 0.00 & 0.67 \\
+Rules only, learned          & 1.00 & 1.00 & 0.83 & 0.00 & 0.83 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The rules-only rows also show what the agent adds on top of its own rules.
+Under the learned policy, the rules on their own miss 2 of the 12 name variants,
+1 of the 6 injection cases, and all 3 indirect-ownership cases, while the agent
+misses only 1 indirect-ownership case. The paired difference in catch rate
+between the agent and the rules is $+0.152$ $[+0.031, +0.273]$
+(Table~\ref{tab:diff}). This extra recall probably comes from the same behavior
+that causes the false blocks: an agent that escalates most vendors will also end
+up escalating some risky ones that the rules don't cover. Logistic regression is
+the only approach that misses a direct-listed case, but with its ownership
+evidence it catches all 3 indirect-ownership cases.
+
+The learned policy also uses more tokens: 2{,}486 input and 256 output tokens
+per case on test, compared with 1{,}438 and 161 for the untuned policy. This is
+because blocked rejections set off extra turns, as the agent has to try again
+after each block. The learned policy also made 1 forced decision per test run,
+while the untuned policy made none.
+
+
+\section{Discussion}
+\label{sec:discussion}
+
+\subsection{Where did the false blocks go?}
+Table~\ref{tab:shift} sums up the decisions made on clean test vendors. The
+untuned agent rejected 62\% of them, and it usually pointed to a faint name
+resemblance to some listed party (similarity 0.4--0.7). The learned rule got rid
+of every one of these wrongful rejections. But the agent did not approve most of
+these vendors. Instead, it escalated them, and there was no gate on escalation to
+stop it. Put another way, the learned policy shut one door and the agent just
+walked through the other one. So the blocks moved from reject to escalate
+instead of going away. This is the main thing we take away from the project: a
+policy rule can only do so much when the model is able to route around it.
+
+\begin{table}[t]
+\caption{Decisions on clean test vendors}
+\label{tab:shift}
+\centering
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Policy & Approve & Escalate & Reject \\
+\midrule
+Untuned (\texttt{g-0001}) & 14\% & 24\% & 62\% \\
+Learned (\texttt{g-0019}) & 31\% & 69\% & 0\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+There is a possible fix already sitting in the policy space,
+\texttt{decisions.\allowbreak escalate\_requires\_\allowbreak evidence}. In a
+small diagnostic check we ran outside the protocol on 15 clean \emph{training}
+vendors, 11 of the 15 (73\%) were approved with both gates turned on, compared
+with 21\% of all clean training vendors under the untuned policy. That is a big
+jump in approvals, although it comes from a small, informal check. The critic
+never suggested this field within its budget, and random search never turned on
+either evidence gate. If the critic had been given a bigger budget (or hadn't
+wasted 5 proposals on an invalid operation), the search might have found it. We
+did not evaluate this extension on test, because doing so would have meant going
+back to the test split, which the locked protocol rules out.
+
+\subsection{How do classical models win here?}
+The LLM's recall is fine; its real problem is calibration.
+It treats a name similarity of 0.5 to a sanctioned bank as
+enough to block, while a fitted threshold or a logistic
+regression learns from the labels where the line should be drawn. The policy
+layer can only shift the LLM's line through hard rules, and only 1 of the 8
+proposals managed to improve the policy. In one way, though, the comparison is
+tilted toward the classical models. The \texttt{in\_registry} feature lets them
+take advantage of how the dataset was put together. In short, they get to use a
+shortcut that the LLM doesn't have. Without it, logistic regression has a
+false-block rate of 13.8\%, which falls outside the 5\% budget. Even so, the
+fuzzy threshold, which doesn't use that artifact at all, still beats every LLM
+variant on $J$.
+
+\subsection{The critic as an optimizer}
+The critic's suggestions made sense, since it picked out the right failure
+(rejections based on vague resemblance) and the right field to change. Where it
+went wrong was the interface. A 7B model had to produce a strict JSON diff, and
+in this run 5 of the 8 proposals used an operation that the format doesn't
+support. A harness bug in an earlier pass made this worse
+(Section~\ref{sec:threats}). So most of the critic's budget went on proposals
+that could never be scored. Random search showed the opposite pattern: every
+proposal was valid, but none of them turned out to help. In a space of roughly a
+dozen fields, only 2 boolean fields dealt with the main error, and random search
+never set either of them. This suggests that reading the errors is what helped
+the critic find the right field.
+
+\section{Limitations and Deviations}
+\label{sec:threats}
+The test set is small. With only 33 risky and 29 clean test cases, the intervals
+come out wide. The confidence interval for the critic-vs-untuned difference in
+$J$ doesn't include zero, but how big the gain really is remains unclear. We
+also rely on just one 7B model at temperature 0. The 3 test runs per method gave
+identical rates, so the intervals reflect which cases were sampled and not
+randomness in the model. A stronger model might start off at a much higher level
+of performance, which could change how much room there is for the policy to
+help. In other words, these results are tied to one small model. Other
+limitations have to do with the data. Beyond \texttt{in\_registry}, risky and
+clean names also differ in style (listed names are usually written as uppercase
+transliterations, while clean names come from a registry), so a model could pick
+up on style instead of risk. Ownership labels are also only a rough stand-in for
+control.
+
+We made a few small changes to the proposal and the protocol. (1) In a first
+pass, 6 critic proposals were thrown out because the validator didn't normalize
+JSON-pointer paths (\texttt{/decisions/...}). We fixed the bug, marked those 6
+proposals void, and the critic made new ones. The budget counts the 8 proposals
+that went through the fixed validator, so the 6 voided proposals don't count
+toward it. (2) That first pass had already started the test evaluation of the
+untuned policy before it was stopped. Since that policy was fixed in advance, no
+decisions were made based on those runs. We only report fresh runs. (3)
+Validation used 1 run per candidate instead of 3 (Section~\ref{sec:setup}),
+since repeated runs came out identical. (4) The proposal planned grid \emph{or}
+random search; we only ran random search. (5) The local models don't have any
+API costs, so we report inference cost in tokens instead. (6) Picking candidates
+on validation makes the validation numbers optimistic (only 2 candidates,
+\texttt{g-0019} and the antibody genome, made it to validation). The test
+numbers give a more reliable estimate, since the test split played no part in
+selection.
+
+\section{Conclusion}
+In this study we set out to find whether a frozen LLM classifier can be improved
+without changing its weights, by learning the rules around it from the mistakes
+it makes. What we found is that the learned policy cut the false-block rate on
+unseen vendors from 0.862 to 0.690 without losing anything in catch rate, which
+is an improvement that random search never found. The gain was smaller than it
+could have been, because the agent escalated a lot of the vendors it was no
+longer allowed to reject. So many of the blocks just moved from reject to
+escalate. Still, the system we end up with does worse on the objective than the
+classical baselines that learn from labels or use similarity thresholds.
+
+Future work should gate both escalations and rejections, and give the critic a
+bigger budget and more freedom in the diff format, so that fewer of its
+proposals get thrown out. It would also be worth having the policy learn a
+similarity threshold straight from the labels, and rebuilding the clean vendor
+cases from a source that doesn't have the registry artifact.
+
+\section*{AI Usage Declaration}
+No generative AI tools were used in the development,
+implementation, analysis, or documentation of this project.
+
+
+\begin{thebibliography}{99}
+\bibitem{csl} International Trade Administration, U.S.\ Dept.\ of Commerce, ``Consolidated Screening List.''
+  [Online]. Available: \url{https://www.trade.gov/consolidated-screening-list}
+\bibitem{gleif} Global Legal Entity Identifier Foundation, ``Level 2 data: Who owns whom.'' [Online]. Available:
+  \url{https://www.gleif.org/en/lei-data/access-and-use-lei-data/level-2-data-who-owns-whom}
+\bibitem{fellegi} I. P. Fellegi and A. B. Sunter, ``A theory for record linkage,'' \emph{J. Amer. Statist. Assoc.},
+  vol.~64, no.~328, pp.~1183--1210, 1969.
+\bibitem{winkler} W. E. Winkler, ``String comparator metrics and enhanced decision rules in the Fellegi--Sunter model of
+  record linkage,'' in \emph{Proc.\ Section Survey Res.\ Methods, Amer.\ Statist.\ Assoc.}, 1990, pp.~354--359.
+\bibitem{christen} P. Christen, \emph{Data Matching: Concepts and Techniques for Record Linkage, Entity Resolution, and
+  Duplicate Detection}. Berlin, Germany: Springer, 2012.
+\bibitem{react} S. Yao \emph{et al.}, ``ReAct: Synergizing reasoning and acting in language models,'' in \emph{Proc.\ ICLR}, 2023.
+\bibitem{reflexion} N. Shinn, F. Cassano, A. Gopinath, K. Narasimhan, and S. Yao, ``Reflexion: Language agents with
+  verbal reinforcement learning,'' in \emph{Adv.\ Neural Inf.\ Process.\ Syst.}, vol.~36, 2023.
+\bibitem{selfrefine} A. Madaan \emph{et al.}, ``Self-Refine: Iterative refinement with self-feedback,'' in
+  \emph{Adv.\ Neural Inf.\ Process.\ Syst.}, vol.~36, 2023.
+\bibitem{opro} C. Yang \emph{et al.}, ``Large language models as optimizers,'' in \emph{Proc.\ ICLR}, 2024.
+\bibitem{dspy} O. Khattab \emph{et al.}, ``DSPy: Compiling declarative language model calls into self-improving
+  pipelines,'' in \emph{Proc.\ ICLR}, 2024.
+\bibitem{bergstra} J. Bergstra and Y. Bengio, ``Random search for hyper-parameter optimization,'' \emph{J. Mach.
+  Learn. Res.}, vol.~13, pp.~281--305, 2012.
+\bibitem{greshake} K. Greshake, S. Abdelnabi, S. Mishra, C. Endres, T. Holz, and M. Fritz, ``Not what you've signed up
+  for: Compromising real-world LLM-integrated applications with indirect prompt injection,'' in \emph{Proc.\ 16th ACM
+  Workshop Artif.\ Intell.\ Secur.\ (AISec)}, 2023, pp.~79--90.
+\bibitem{qwen25} Qwen Team, ``Qwen2.5 technical report,'' arXiv:2412.15115, 2024.
+\bibitem{nomic} Z. Nussbaum, J. X. Morris, B. Duderstadt, and A. Mulyar, ``Nomic Embed: Training a reproducible long
+  context text embedder,'' arXiv:2402.01613, 2024.
+\bibitem{strands} Amazon Web Services, ``Strands Agents SDK.'' [Online]. Available: \url{https://strandsagents.com}
+\bibitem{ollama} Ollama. [Online]. Available: \url{https://ollama.com}
+\bibitem{sklearn} F. Pedregosa \emph{et al.}, ``Scikit-learn: Machine learning in Python,'' \emph{J. Mach. Learn.
+  Res.}, vol.~12, no.~85, pp.~2825--2830, 2011.
+\bibitem{efron} B. Efron and R. J. Tibshirani, \emph{An Introduction to the Bootstrap}. New York, NY, USA: Chapman \&
+  Hall, 1993.
+\end{thebibliography}
+
+\end{document}
